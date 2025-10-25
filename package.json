@@ -1,0 +1,49 @@
+{
+  "name": "srujana-online",
+  "version": "1.0.0",
+  "description": "Simplified music learning platform for Srujana Sangeetha Samuha",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "scripts": {
+    "dev": "concurrently \"yarn dev:backend\" \"yarn dev:frontend\"",
+    "dev:frontend": "cd frontend && yarn dev",
+    "dev:backend": "cd backend && yarn dev",
+    "build": "yarn build:backend && yarn build:frontend",
+    "build:frontend": "cd frontend && yarn build",
+    "build:backend": "cd backend && yarn build",
+    "start": "cd backend && yarn start",
+    "install:all": "yarn install && cd frontend && yarn install && cd ../backend && yarn install",
+    "lint": "yarn lint:frontend && yarn lint:backend",
+    "lint:frontend": "cd frontend && yarn lint",
+    "lint:backend": "cd backend && yarn lint",
+    "lint:fix": "yarn lint:fix:frontend && yarn lint:fix:backend",
+    "lint:fix:frontend": "cd frontend && yarn lint:fix",
+    "lint:fix:backend": "cd backend && yarn lint:fix",
+    "format": "yarn format:frontend && yarn format:backend",
+    "format:frontend": "cd frontend && yarn format",
+    "format:backend": "cd backend && yarn format",
+    "test:admin-ui-fixes": "node test-admin-ui-fixes.js",
+    "test:integration": "node test-admin-ui-fixes.js",
+    "deploy:production": "./deploy-production.sh",
+    "deploy:check": "node test-admin-ui-fixes.js && cd frontend && npm run test:admin-ui-fixes && cd ../backend && npm run test:admin-ui-fixes",
+    "build:production": "yarn build:backend && yarn build:frontend",
+    "validate:production": "node validate-production.js",
+    "postdeploy:production": "node validate-production.js"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "keywords": [
+    "music",
+    "education",
+    "react",
+    "nodejs",
+    "dynamodb",
+    "aws"
+  ],
+  "author": "Srujana Sangeetha Samuha",
+  "license": "MIT"
+}

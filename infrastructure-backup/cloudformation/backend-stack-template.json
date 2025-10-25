@@ -1,0 +1,2106 @@
+{
+    "TemplateBody": {
+        "Description": "SrujanaOnline Backend Infrastructure - Lambda, API Gateway, S3",
+        "Resources": {
+            "CostAlertTopic839A4E50": {
+                "Type": "AWS::SNS::Topic",
+                "Properties": {
+                    "DisplayName": "SrujanaOnline Cost Alerts",
+                    "Tags": [
+                        {
+                            "Key": "Environment",
+                            "Value": "prod"
+                        },
+                        {
+                            "Key": "ManagedBy",
+                            "Value": "CDK"
+                        },
+                        {
+                            "Key": "Project",
+                            "Value": "SrujanaOnline"
+                        }
+                    ],
+                    "TopicName": "srujana-cost-alerts-prod-1761372148011"
+                },
+                "Metadata": {
+                    "aws:cdk:path": "SrujanaOnlineBackendStackV2/CostAlertTopic/Resource"
+                }
+            },
+            "DynamoDBTablesSongsTableB754D56B": {
+                "Type": "AWS::DynamoDB::Table",
+                "Properties": {
+                    "AttributeDefinitions": [
+                        {
+                            "AttributeName": "PK",
+                            "AttributeType": "S"
+                        },
+                        {
+                            "AttributeName": "SK",
+                            "AttributeType": "S"
+                        },
+                        {
+                            "AttributeName": "GSI1PK",
+                            "AttributeType": "S"
+                        },
+                        {
+                            "AttributeName": "GSI1SK",
+                            "AttributeType": "S"
+                        },
+                        {
+                            "AttributeName": "GSI2PK",
+                            "AttributeType": "S"
+                        },
+                        {
+                            "AttributeName": "GSI2SK",
+                            "AttributeType": "S"
+                        }
+                    ],
+                    "GlobalSecondaryIndexes": [
+                        {
+                            "IndexName": "GSI1-CategoryIndex",
+                            "KeySchema": [
+                                {
+                                    "AttributeName": "GSI1PK",
+                                    "KeyType": "HASH"
+                                },
+                                {
+                                    "AttributeName": "GSI1SK",
+                                    "KeyType": "RANGE"
+                                }
+                            ],
+                            "Projection": {
+                                "ProjectionType": "ALL"
+                            },
+                            "ProvisionedThroughput": {
+                                "ReadCapacityUnits": 5,
+                                "WriteCapacityUnits": 5
+                            }
+                        },
+                        {
+                            "IndexName": "GSI2-UserIndex",
+                            "KeySchema": [
+                                {
+                                    "AttributeName": "GSI2PK",
+                                    "KeyType": "HASH"
+                                },
+                                {
+                                    "AttributeName": "GSI2SK",
+                                    "KeyType": "RANGE"
+                                }
+                            ],
+                            "Projection": {
+                                "ProjectionType": "ALL"
+                            },
+                            "ProvisionedThroughput": {
+                                "ReadCapacityUnits": 5,
+                                "WriteCapacityUnits": 5
+                            }
+                        }
+                    ],
+                    "KeySchema": [
+                        {
+                            "AttributeName": "PK",
+                            "KeyType": "HASH"
+                        },
+                        {
+                            "AttributeName": "SK",
+                            "KeyType": "RANGE"
+                        }
+                    ],
+                    "PointInTimeRecoverySpecification": {
+                        "PointInTimeRecoveryEnabled": false
+                    },
+                    "ProvisionedThroughput": {
+                        "ReadCapacityUnits": 5,
+                        "WriteCapacityUnits": 5
+                    },
+                    "SSESpecification": {
+                        "SSEEnabled": true
+                    },
+                    "StreamSpecification": {
+                        "StreamViewType": "NEW_AND_OLD_IMAGES"
+                    },
+                    "TableName": "SrujanaOnline-Songs-prod",
+                    "Tags": [
+                        {
+                            "Key": "Component",
+                            "Value": "DynamoDBTables"
+                        },
+                        {
+                            "Key": "CostOptimized",
+                            "Value": "true"
+                        },
+                        {
+                            "Key": "Environment",
+                            "Value": "prod"
+                        },
+                        {
+                            "Key": "ManagedBy",
+                            "Value": "CDK"
+                        },
+                        {
+                            "Key": "Project",
+                            "Value": "SrujanaOnline"
+                        }
+                    ]
+                },
+                "UpdateReplacePolicy": "Retain",
+                "DeletionPolicy": "Retain",
+                "Metadata": {
+                    "aws:cdk:path": "SrujanaOnlineBackendStackV2/DynamoDBTables/SongsTable/Resource"
+                }
+            },
+            "DynamoDBTablesUsersTable413E28CF": {
+                "Type": "AWS::DynamoDB::Table",
+                "Properties": {
+                    "AttributeDefinitions": [
+                        {
+                            "AttributeName": "PK",
+                            "AttributeType": "S"
+                        },
+                        {
+                            "AttributeName": "SK",
+                            "AttributeType": "S"
+                        },
+                        {
+                            "AttributeName": "GSI1PK",
+                            "AttributeType": "S"
+                        },
+                        {
+                            "AttributeName": "GSI1SK",
+                            "AttributeType": "S"
+                        }
+                    ],
+                    "GlobalSecondaryIndexes": [
+                        {
+                            "IndexName": "GSI1-EmailIndex",
+                            "KeySchema": [
+                                {
+                                    "AttributeName": "GSI1PK",
+                                    "KeyType": "HASH"
+                                },
+                                {
+                                    "AttributeName": "GSI1SK",
+                                    "KeyType": "RANGE"
+                                }
+                            ],
+                            "Projection": {
+                                "ProjectionType": "ALL"
+                            },
+                            "ProvisionedThroughput": {
+                                "ReadCapacityUnits": 3,
+                                "WriteCapacityUnits": 3
+                            }
+                        }
+                    ],
+                    "KeySchema": [
+                        {
+                            "AttributeName": "PK",
+                            "KeyType": "HASH"
+                        },
+                        {
+                            "AttributeName": "SK",
+                            "KeyType": "RANGE"
+                        }
+                    ],
+                    "PointInTimeRecoverySpecification": {
+                        "PointInTimeRecoveryEnabled": false
+                    },
+                    "ProvisionedThroughput": {
+                        "ReadCapacityUnits": 3,
+                        "WriteCapacityUnits": 3
+                    },
+                    "SSESpecification": {
+                        "SSEEnabled": true
+                    },
+                    "TableName": "SrujanaOnline-Users-prod",
+                    "Tags": [
+                        {
+                            "Key": "Component",
+                            "Value": "DynamoDBTables"
+                        },
+                        {
+                            "Key": "CostOptimized",
+                            "Value": "true"
+                        },
+                        {
+                            "Key": "Environment",
+                            "Value": "prod"
+                        },
+                        {
+                            "Key": "ManagedBy",
+                            "Value": "CDK"
+                        },
+                        {
+                            "Key": "Project",
+                            "Value": "SrujanaOnline"
+                        }
+                    ]
+                },
+                "UpdateReplacePolicy": "Retain",
+                "DeletionPolicy": "Retain",
+                "Metadata": {
+                    "aws:cdk:path": "SrujanaOnlineBackendStackV2/DynamoDBTables/UsersTable/Resource"
+                }
+            },
+            "DynamoDBTablesCategoriesTableD15F0F71": {
+                "Type": "AWS::DynamoDB::Table",
+                "Properties": {
+                    "AttributeDefinitions": [
+                        {
+                            "AttributeName": "PK",
+                            "AttributeType": "S"
+                        },
+                        {
+                            "AttributeName": "SK",
+                            "AttributeType": "S"
+                        }
+                    ],
+                    "KeySchema": [
+                        {
+                            "AttributeName": "PK",
+                            "KeyType": "HASH"
+                        },
+                        {
+                            "AttributeName": "SK",
+                            "KeyType": "RANGE"
+                        }
+                    ],
+                    "PointInTimeRecoverySpecification": {
+                        "PointInTimeRecoveryEnabled": false
+                    },
+                    "ProvisionedThroughput": {
+                        "ReadCapacityUnits": 2,
+                        "WriteCapacityUnits": 2
+                    },
+                    "SSESpecification": {
+                        "SSEEnabled": true
+                    },
+                    "TableName": "SrujanaOnline-Categories-prod",
+                    "Tags": [
+                        {
+                            "Key": "Component",
+                            "Value": "DynamoDBTables"
+                        },
+                        {
+                            "Key": "CostOptimized",
+                            "Value": "true"
+                        },
+                        {
+                            "Key": "Environment",
+                            "Value": "prod"
+                        },
+                        {
+                            "Key": "ManagedBy",
+                            "Value": "CDK"
+                        },
+                        {
+                            "Key": "Project",
+                            "Value": "SrujanaOnline"
+                        }
+                    ]
+                },
+                "UpdateReplacePolicy": "Retain",
+                "DeletionPolicy": "Retain",
+                "Metadata": {
+                    "aws:cdk:path": "SrujanaOnlineBackendStackV2/DynamoDBTables/CategoriesTable/Resource"
+                }
+            },
+            "DynamoDBTablesSongsTableReadCapacityAlarm1D9A4785": {
+                "Type": "AWS::CloudWatch::Alarm",
+                "Properties": {
+                    "AlarmActions": [
+                        {
+                            "Ref": "CostAlertTopic839A4E50"
+                        }
+                    ],
+                    "AlarmDescription": "Songs table approaching free tier read capacity limit",
+                    "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+                    "Dimensions": [
+                        {
+                            "Name": "TableName",
+                            "Value": {
+                                "Ref": "DynamoDBTablesSongsTableB754D56B"
+                            }
+                        }
+                    ],
+                    "EvaluationPeriods": 2,
+                    "MetricName": "ConsumedReadCapacityUnits",
+                    "Namespace": "AWS/DynamoDB",
+                    "Period": 300,
+                    "Statistic": "Sum",
+                    "Tags": [
+                        {
+                            "Key": "Component",
+                            "Value": "DynamoDBTables"
+                        },
+                        {
+                            "Key": "CostOptimized",
+                            "Value": "true"
+                        },
+                        {
+                            "Key": "Environment",
+                            "Value": "prod"
+                        },
+                        {
+                            "Key": "ManagedBy",
+                            "Value": "CDK"
+                        },
+                        {
+                            "Key": "Project",
+                            "Value": "SrujanaOnline"
+                        }
+                    ],
+                    "Threshold": 20,
+                    "TreatMissingData": "notBreaching"
+                },
+                "Metadata": {
+                    "aws:cdk:path": "SrujanaOnlineBackendStackV2/DynamoDBTables/SongsTableReadCapacityAlarm/Resource"
+                }
+            },
+            "DynamoDBTablesSongsTableWriteCapacityAlarmA05D04D8": {
+                "Type": "AWS::CloudWatch::Alarm",
+                "Properties": {
+                    "AlarmActions": [
+                        {
+                            "Ref": "CostAlertTopic839A4E50"
+                        }
+                    ],
+                    "AlarmDescription": "Songs table approaching free tier write capacity limit",
+                    "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+                    "Dimensions": [
+                        {
+                            "Name": "TableName",
+                            "Value": {
+                                "Ref": "DynamoDBTablesSongsTableB754D56B"
+                            }
+                        }
+                    ],
+                    "EvaluationPeriods": 2,
+                    "MetricName": "ConsumedWriteCapacityUnits",
+                    "Namespace": "AWS/DynamoDB",
+                    "Period": 300,
+                    "Statistic": "Sum",
+                    "Tags": [
+                        {
+                            "Key": "Component",
+                            "Value": "DynamoDBTables"
+                        },
+                        {
+                            "Key": "CostOptimized",
+                            "Value": "true"
+                        },
+                        {
+                            "Key": "Environment",
+                            "Value": "prod"
+                        },
+                        {
+                            "Key": "ManagedBy",
+                            "Value": "CDK"
+                        },
+                        {
+                            "Key": "Project",
+                            "Value": "SrujanaOnline"
+                        }
+                    ],
+                    "Threshold": 20,
+                    "TreatMissingData": "notBreaching"
+                },
+                "Metadata": {
+                    "aws:cdk:path": "SrujanaOnlineBackendStackV2/DynamoDBTables/SongsTableWriteCapacityAlarm/Resource"
+                }
+            },
+            "DynamoDBTablesDynamoDBStorageAlarm20F4E1F9": {
+                "Type": "AWS::CloudWatch::Alarm",
+                "Properties": {
+                    "AlarmActions": [
+                        {
+                            "Ref": "CostAlertTopic839A4E50"
+                        }
+                    ],
+                    "AlarmDescription": "DynamoDB storage approaching free tier limit (25GB)",
+                    "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+                    "Dimensions": [
+                        {
+                            "Name": "TableName",
+                            "Value": {
+                                "Ref": "DynamoDBTablesSongsTableB754D56B"
+                            }
+                        }
+                    ],
+                    "EvaluationPeriods": 1,
+                    "MetricName": "TableSizeBytes",
+                    "Namespace": "AWS/DynamoDB",
+                    "Period": 21600,
+                    "Statistic": "Average",
+                    "Tags": [
+                        {
+                            "Key": "Component",
+                            "Value": "DynamoDBTables"
+                        },
+                        {
+                            "Key": "CostOptimized",
+                            "Value": "true"
+                        },
+                        {
+                            "Key": "Environment",
+                            "Value": "prod"
+                        },
+                        {
+                            "Key": "ManagedBy",
+                            "Value": "CDK"
+                        },
+                        {
+                            "Key": "Project",
+                            "Value": "SrujanaOnline"
+                        }
+                    ],
+                    "Threshold": 21474836480,
+                    "TreatMissingData": "notBreaching"
+                },
+                "Metadata": {
+                    "aws:cdk:path": "SrujanaOnlineBackendStackV2/DynamoDBTables/DynamoDBStorageAlarm/Resource"
+                }
+            },
+            "CostMonitoringCostAlertTopicA0BE2388": {
+                "Type": "AWS::SNS::Topic",
+                "Properties": {
+                    "DisplayName": "SrujanaOnline Cost Monitoring Alerts",
+                    "Tags": [
+                        {
+                            "Key": "Component",
+                            "Value": "CostMonitoring"
+                        },
+                        {
+                            "Key": "Environment",
+                            "Value": "prod"
+                        },
+                        {
+                            "Key": "ManagedBy",
+                            "Value": "CDK"
+                        },
+                        {
+                            "Key": "Project",
+                            "Value": "SrujanaOnline"
+                        }
+                    ],
+                    "TopicName": "srujana-cost-alerts-prod"
+                },
+                "Metadata": {
+                    "aws:cdk:path": "SrujanaOnlineBackendStackV2/CostMonitoring/CostAlertTopic/Resource"
+                }
+            },
+            "CostMonitoringFreeTierStorageAlarm1B61DCF5": {
+                "Type": "AWS::CloudWatch::Alarm",
+                "Properties": {
+                    "AlarmActions": [
+                        {
+                            "Ref": "CostMonitoringCostAlertTopicA0BE2388"
+                        }
+                    ],
+                    "AlarmDescription": "DynamoDB storage usage approaching free tier limit (20GB of 25GB)",
+                    "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+                    "EvaluationPeriods": 1,
+                    "Metrics": [
+                        {
+                            "Expression": "SUM([songsStorage, usersStorage, categoriesStorage]) / 1024 / 1024 / 1024",
+                            "Id": "expr_1",
+                            "ReturnData": true
+                        },
+                        {
+                            "Id": "songsStorage",
+                            "MetricStat": {
+                                "Metric": {
+                                    "Dimensions": [
+                                        {
+                                            "Name": "TableName",
+                                            "Value": {
+                                                "Ref": "DynamoDBTablesSongsTableB754D56B"
+                                            }
+                                        }
+                                    ],
+                                    "MetricName": "TableSizeBytes",
+                                    "Namespace": "AWS/DynamoDB"
+                                },
+                                "Period": 21600,
+                                "Stat": "Average"
+                            },
+                            "ReturnData": false
+                        },
+                        {
+                            "Id": "usersStorage",
+                            "MetricStat": {
+                                "Metric": {
+                                    "Dimensions": [
+                                        {
+                                            "Name": "TableName",
+                                            "Value": {
+                                                "Ref": "DynamoDBTablesUsersTable413E28CF"
+                                            }
+                                        }
+                                    ],
+                                    "MetricName": "TableSizeBytes",
+                                    "Namespace": "AWS/DynamoDB"
+                                },
+                                "Period": 21600,
+                                "Stat": "Average"
+                            },
+                            "ReturnData": false
+                        },
+                        {
+                            "Id": "categoriesStorage",
+                            "MetricStat": {
+                                "Metric": {
+                                    "Dimensions": [
+                                        {
+                                            "Name": "TableName",
+                                            "Value": {
+                                                "Ref": "DynamoDBTablesCategoriesTableD15F0F71"
+                                            }
+                                        }
+                                    ],
+                                    "MetricName": "TableSizeBytes",
+                                    "Namespace": "AWS/DynamoDB"
+                                },
+                                "Period": 21600,
+                                "Stat": "Average"
+                            },
+                            "ReturnData": false
+                        }
+                    ],
+                    "Tags": [
+                        {
+                            "Key": "Component",
+                            "Value": "CostMonitoring"
+                        },
+                        {
+                            "Key": "Environment",
+                            "Value": "prod"
+                        },
+                        {
+                            "Key": "ManagedBy",
+                            "Value": "CDK"
+                        },
+                        {
+                            "Key": "Project",
+                            "Value": "SrujanaOnline"
+                        }
+                    ],
+                    "Threshold": 20,
+                    "TreatMissingData": "notBreaching"
+                },
+                "Metadata": {
+                    "aws:cdk:path": "SrujanaOnlineBackendStackV2/CostMonitoring/FreeTierStorageAlarm/Resource"
+                }
+            },
+            "CostMonitoringFreeTierReadCapacityAlarmB41E81F7": {
+                "Type": "AWS::CloudWatch::Alarm",
+                "Properties": {
+                    "AlarmActions": [
+                        {
+                            "Ref": "CostMonitoringCostAlertTopicA0BE2388"
+                        }
+                    ],
+                    "AlarmDescription": "DynamoDB read capacity approaching free tier limit (20 of 25 RCU)",
+                    "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+                    "EvaluationPeriods": 2,
+                    "Metrics": [
+                        {
+                            "Expression": "SUM([songsRead, usersRead, categoriesRead])",
+                            "Id": "expr_1",
+                            "ReturnData": true
+                        },
+                        {
+                            "Id": "songsRead",
+                            "MetricStat": {
+                                "Metric": {
+                                    "Dimensions": [
+                                        {
+                                            "Name": "TableName",
+                                            "Value": {
+                                                "Ref": "DynamoDBTablesSongsTableB754D56B"
+                                            }
+                                        }
+                                    ],
+                                    "MetricName": "ConsumedReadCapacityUnits",
+                                    "Namespace": "AWS/DynamoDB"
+                                },
+                                "Period": 300,
+                                "Stat": "Sum"
+                            },
+                            "ReturnData": false
+                        },
+                        {
+                            "Id": "usersRead",
+                            "MetricStat": {
+                                "Metric": {
+                                    "Dimensions": [
+                                        {
+                                            "Name": "TableName",
+                                            "Value": {
+                                                "Ref": "DynamoDBTablesUsersTable413E28CF"
+                                            }
+                                        }
+                                    ],
+                                    "MetricName": "ConsumedReadCapacityUnits",
+                                    "Namespace": "AWS/DynamoDB"
+                                },
+                                "Period": 300,
+                                "Stat": "Sum"
+                            },
+                            "ReturnData": false
+                        },
+                        {
+                            "Id": "categoriesRead",
+                            "MetricStat": {
+                                "Metric": {
+                                    "Dimensions": [
+                                        {
+                                            "Name": "TableName",
+                                            "Value": {
+                                                "Ref": "DynamoDBTablesCategoriesTableD15F0F71"
+                                            }
+                                        }
+                                    ],
+                                    "MetricName": "ConsumedReadCapacityUnits",
+                                    "Namespace": "AWS/DynamoDB"
+                                },
+                                "Period": 300,
+                                "Stat": "Sum"
+                            },
+                            "ReturnData": false
+                        }
+                    ],
+                    "Tags": [
+                        {
+                            "Key": "Component",
+                            "Value": "CostMonitoring"
+                        },
+                        {
+                            "Key": "Environment",
+                            "Value": "prod"
+                        },
+                        {
+                            "Key": "ManagedBy",
+                            "Value": "CDK"
+                        },
+                        {
+                            "Key": "Project",
+                            "Value": "SrujanaOnline"
+                        }
+                    ],
+                    "Threshold": 20,
+                    "TreatMissingData": "notBreaching"
+                },
+                "Metadata": {
+                    "aws:cdk:path": "SrujanaOnlineBackendStackV2/CostMonitoring/FreeTierReadCapacityAlarm/Resource"
+                }
+            },
+            "CostMonitoringFreeTierWriteCapacityAlarm4C527576": {
+                "Type": "AWS::CloudWatch::Alarm",
+                "Properties": {
+                    "AlarmActions": [
+                        {
+                            "Ref": "CostMonitoringCostAlertTopicA0BE2388"
+                        }
+                    ],
+                    "AlarmDescription": "DynamoDB write capacity approaching free tier limit (20 of 25 WCU)",
+                    "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+                    "EvaluationPeriods": 2,
+                    "Metrics": [
+                        {
+                            "Expression": "SUM([songsWrite, usersWrite, categoriesWrite])",
+                            "Id": "expr_1",
+                            "ReturnData": true
+                        },
+                        {
+                            "Id": "songsWrite",
+                            "MetricStat": {
+                                "Metric": {
+                                    "Dimensions": [
+                                        {
+                                            "Name": "TableName",
+                                            "Value": {
+                                                "Ref": "DynamoDBTablesSongsTableB754D56B"
+                                            }
+                                        }
+                                    ],
+                                    "MetricName": "ConsumedWriteCapacityUnits",
+                                    "Namespace": "AWS/DynamoDB"
+                                },
+                                "Period": 300,
+                                "Stat": "Sum"
+                            },
+                            "ReturnData": false
+                        },
+                        {
+                            "Id": "usersWrite",
+                            "MetricStat": {
+                                "Metric": {
+                                    "Dimensions": [
+                                        {
+                                            "Name": "TableName",
+                                            "Value": {
+                                                "Ref": "DynamoDBTablesUsersTable413E28CF"
+                                            }
+                                        }
+                                    ],
+                                    "MetricName": "ConsumedWriteCapacityUnits",
+                                    "Namespace": "AWS/DynamoDB"
+                                },
+                                "Period": 300,
+                                "Stat": "Sum"
+                            },
+                            "ReturnData": false
+                        },
+                        {
+                            "Id": "categoriesWrite",
+                            "MetricStat": {
+                                "Metric": {
+                                    "Dimensions": [
+                                        {
+                                            "Name": "TableName",
+                                            "Value": {
+                                                "Ref": "DynamoDBTablesCategoriesTableD15F0F71"
+                                            }
+                                        }
+                                    ],
+                                    "MetricName": "ConsumedWriteCapacityUnits",
+                                    "Namespace": "AWS/DynamoDB"
+                                },
+                                "Period": 300,
+                                "Stat": "Sum"
+                            },
+                            "ReturnData": false
+                        }
+                    ],
+                    "Tags": [
+                        {
+                            "Key": "Component",
+                            "Value": "CostMonitoring"
+                        },
+                        {
+                            "Key": "Environment",
+                            "Value": "prod"
+                        },
+                        {
+                            "Key": "ManagedBy",
+                            "Value": "CDK"
+                        },
+                        {
+                            "Key": "Project",
+                            "Value": "SrujanaOnline"
+                        }
+                    ],
+                    "Threshold": 20,
+                    "TreatMissingData": "notBreaching"
+                },
+                "Metadata": {
+                    "aws:cdk:path": "SrujanaOnlineBackendStackV2/CostMonitoring/FreeTierWriteCapacityAlarm/Resource"
+                }
+            },
+            "CostMonitoringDynamoDBThrottlingAlarmAD1124FD": {
+                "Type": "AWS::CloudWatch::Alarm",
+                "Properties": {
+                    "AlarmActions": [
+                        {
+                            "Ref": "CostMonitoringCostAlertTopicA0BE2388"
+                        }
+                    ],
+                    "AlarmDescription": "DynamoDB requests are being throttled - may need capacity adjustment",
+                    "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+                    "Dimensions": [
+                        {
+                            "Name": "Operation",
+                            "Value": "PutItem"
+                        },
+                        {
+                            "Name": "TableName",
+                            "Value": {
+                                "Ref": "DynamoDBTablesSongsTableB754D56B"
+                            }
+                        }
+                    ],
+                    "EvaluationPeriods": 1,
+                    "MetricName": "ThrottledRequests",
+                    "Namespace": "AWS/DynamoDB",
+                    "Period": 300,
+                    "Statistic": "Sum",
+                    "Tags": [
+                        {
+                            "Key": "Component",
+                            "Value": "CostMonitoring"
+                        },
+                        {
+                            "Key": "Environment",
+                            "Value": "prod"
+                        },
+                        {
+                            "Key": "ManagedBy",
+                            "Value": "CDK"
+                        },
+                        {
+                            "Key": "Project",
+                            "Value": "SrujanaOnline"
+                        }
+                    ],
+                    "Threshold": 5,
+                    "TreatMissingData": "notBreaching"
+                },
+                "Metadata": {
+                    "aws:cdk:path": "SrujanaOnlineBackendStackV2/CostMonitoring/DynamoDBThrottlingAlarm/Resource"
+                }
+            },
+            "CostMonitoringMonthlyBudget518C4D1A": {
+                "Type": "AWS::Budgets::Budget",
+                "Properties": {
+                    "Budget": {
+                        "BudgetLimit": {
+                            "Amount": 10,
+                            "Unit": "USD"
+                        },
+                        "BudgetName": "SrujanaOnline-prod-Monthly-Budget",
+                        "BudgetType": "COST",
+                        "CostFilters": {
+                            "Service": [
+                                "Amazon DynamoDB",
+                                "AWS Lambda",
+                                "Amazon S3",
+                                "Amazon API Gateway"
+                            ]
+                        },
+                        "TimeUnit": "MONTHLY"
+                    },
+                    "NotificationsWithSubscribers": [
+                        {
+                            "Notification": {
+                                "ComparisonOperator": "GREATER_THAN",
+                                "NotificationType": "ACTUAL",
+                                "Threshold": 80,
+                                "ThresholdType": "PERCENTAGE"
+                            },
+                            "Subscribers": [
+                                {
+                                    "Address": {
+                                        "Ref": "CostMonitoringCostAlertTopicA0BE2388"
+                                    },
+                                    "SubscriptionType": "SNS"
+                                }
+                            ]
+                        },
+                        {
+                            "Notification": {
+                                "ComparisonOperator": "GREATER_THAN",
+                                "NotificationType": "FORECASTED",
+                                "Threshold": 100,
+                                "ThresholdType": "PERCENTAGE"
+                            },
+                            "Subscribers": [
+                                {
+                                    "Address": {
+                                        "Ref": "CostMonitoringCostAlertTopicA0BE2388"
+                                    },
+                                    "SubscriptionType": "SNS"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "Metadata": {
+                    "aws:cdk:path": "SrujanaOnlineBackendStackV2/CostMonitoring/MonthlyBudget"
+                }
+            },
+            "CostMonitoringCostMonitoringDashboard26154F23": {
+                "Type": "AWS::CloudWatch::Dashboard",
+                "Properties": {
+                    "DashboardBody": {
+                        "Fn::Join": [
+                            "",
+                            [
+                                "{\"start\":\"-PT1H\",\"widgets\":[{\"type\":\"metric\",\"width\":12,\"height\":6,\"x\":0,\"y\":0,\"properties\":{\"view\":\"timeSeries\",\"title\":\"DynamoDB Storage Usage (Free Tier: 25GB)\",\"region\":\"",
+                                {
+                                    "Ref": "AWS::Region"
+                                },
+                                "\",\"metrics\":[[{\"label\":\"Total Storage (GB)\",\"expression\":\"SUM([songsStorage, usersStorage, categoriesStorage]) / 1024 / 1024 / 1024\"}],[\"AWS/DynamoDB\",\"TableSizeBytes\",\"TableName\",\"",
+                                {
+                                    "Ref": "DynamoDBTablesSongsTableB754D56B"
+                                },
+                                "\",{\"id\":\"songsStorage\",\"visible\":false}],[\"AWS/DynamoDB\",\"TableSizeBytes\",\"TableName\",\"",
+                                {
+                                    "Ref": "DynamoDBTablesUsersTable413E28CF"
+                                },
+                                "\",{\"id\":\"usersStorage\",\"visible\":false}],[\"AWS/DynamoDB\",\"TableSizeBytes\",\"TableName\",\"",
+                                {
+                                    "Ref": "DynamoDBTablesCategoriesTableD15F0F71"
+                                },
+                                "\",{\"id\":\"categoriesStorage\",\"visible\":false}]],\"yAxis\":{}}},{\"type\":\"metric\",\"width\":12,\"height\":6,\"x\":12,\"y\":0,\"properties\":{\"view\":\"timeSeries\",\"title\":\"DynamoDB Read Capacity Usage (Free Tier: 25 RCU)\",\"region\":\"",
+                                {
+                                    "Ref": "AWS::Region"
+                                },
+                                "\",\"metrics\":[[\"AWS/DynamoDB\",\"ConsumedReadCapacityUnits\",\"TableName\",\"",
+                                {
+                                    "Ref": "DynamoDBTablesSongsTableB754D56B"
+                                },
+                                "\",{\"label\":\"Songs Table\",\"stat\":\"Sum\"}],[\"AWS/DynamoDB\",\"ConsumedReadCapacityUnits\",\"TableName\",\"",
+                                {
+                                    "Ref": "DynamoDBTablesUsersTable413E28CF"
+                                },
+                                "\",{\"label\":\"Users Table\",\"stat\":\"Sum\"}],[\"AWS/DynamoDB\",\"ConsumedReadCapacityUnits\",\"TableName\",\"",
+                                {
+                                    "Ref": "DynamoDBTablesCategoriesTableD15F0F71"
+                                },
+                                "\",{\"label\":\"Categories Table\",\"stat\":\"Sum\"}]],\"yAxis\":{}}},{\"type\":\"metric\",\"width\":12,\"height\":6,\"x\":0,\"y\":6,\"properties\":{\"view\":\"timeSeries\",\"title\":\"DynamoDB Write Capacity Usage (Free Tier: 25 WCU)\",\"region\":\"",
+                                {
+                                    "Ref": "AWS::Region"
+                                },
+                                "\",\"metrics\":[[\"AWS/DynamoDB\",\"ConsumedWriteCapacityUnits\",\"TableName\",\"",
+                                {
+                                    "Ref": "DynamoDBTablesSongsTableB754D56B"
+                                },
+                                "\",{\"label\":\"Songs Table\",\"stat\":\"Sum\"}],[\"AWS/DynamoDB\",\"ConsumedWriteCapacityUnits\",\"TableName\",\"",
+                                {
+                                    "Ref": "DynamoDBTablesUsersTable413E28CF"
+                                },
+                                "\",{\"label\":\"Users Table\",\"stat\":\"Sum\"}],[\"AWS/DynamoDB\",\"ConsumedWriteCapacityUnits\",\"TableName\",\"",
+                                {
+                                    "Ref": "DynamoDBTablesCategoriesTableD15F0F71"
+                                },
+                                "\",{\"label\":\"Categories Table\",\"stat\":\"Sum\"}]],\"yAxis\":{}}},{\"type\":\"metric\",\"width\":12,\"height\":6,\"x\":12,\"y\":6,\"properties\":{\"view\":\"timeSeries\",\"title\":\"DynamoDB Throttled Requests (PutItem)\",\"region\":\"",
+                                {
+                                    "Ref": "AWS::Region"
+                                },
+                                "\",\"metrics\":[[\"AWS/DynamoDB\",\"ThrottledRequests\",\"Operation\",\"PutItem\",\"TableName\",\"",
+                                {
+                                    "Ref": "DynamoDBTablesSongsTableB754D56B"
+                                },
+                                "\",{\"label\":\"Songs Table\",\"stat\":\"Sum\"}],[\"AWS/DynamoDB\",\"ThrottledRequests\",\"Operation\",\"PutItem\",\"TableName\",\"",
+                                {
+                                    "Ref": "DynamoDBTablesUsersTable413E28CF"
+                                },
+                                "\",{\"label\":\"Users Table\",\"stat\":\"Sum\"}],[\"AWS/DynamoDB\",\"ThrottledRequests\",\"Operation\",\"PutItem\",\"TableName\",\"",
+                                {
+                                    "Ref": "DynamoDBTablesCategoriesTableD15F0F71"
+                                },
+                                "\",{\"label\":\"Categories Table\",\"stat\":\"Sum\"}]],\"yAxis\":{}}},{\"type\":\"metric\",\"width\":6,\"height\":3,\"x\":0,\"y\":12,\"properties\":{\"view\":\"singleValue\",\"title\":\"Current Storage Usage\",\"region\":\"",
+                                {
+                                    "Ref": "AWS::Region"
+                                },
+                                "\",\"metrics\":[[{\"label\":\"SUM([songsStorage, usersStorage, categoriesStorage]) / 1024 / 1024 / 1024\",\"expression\":\"SUM([songsStorage, usersStorage, categoriesStorage]) / 1024 / 1024 / 1024\"}],[\"AWS/DynamoDB\",\"TableSizeBytes\",\"TableName\",\"",
+                                {
+                                    "Ref": "DynamoDBTablesSongsTableB754D56B"
+                                },
+                                "\",{\"id\":\"songsStorage\",\"visible\":false}],[\"AWS/DynamoDB\",\"TableSizeBytes\",\"TableName\",\"",
+                                {
+                                    "Ref": "DynamoDBTablesUsersTable413E28CF"
+                                },
+                                "\",{\"id\":\"usersStorage\",\"visible\":false}],[\"AWS/DynamoDB\",\"TableSizeBytes\",\"TableName\",\"",
+                                {
+                                    "Ref": "DynamoDBTablesCategoriesTableD15F0F71"
+                                },
+                                "\",{\"id\":\"categoriesStorage\",\"visible\":false}]]}},{\"type\":\"metric\",\"width\":6,\"height\":3,\"x\":6,\"y\":12,\"properties\":{\"view\":\"singleValue\",\"title\":\"Free Tier Remaining (GB)\",\"region\":\"",
+                                {
+                                    "Ref": "AWS::Region"
+                                },
+                                "\",\"metrics\":[[{\"label\":\"25 - (SUM([songsStorage, usersStorage, categoriesStorage]) / 1024 / 1024 / 1024)\",\"expression\":\"25 - (SUM([songsStorage, usersStorage, categoriesStorage]) / 1024 / 1024 / 1024)\"}],[\"AWS/DynamoDB\",\"TableSizeBytes\",\"TableName\",\"",
+                                {
+                                    "Ref": "DynamoDBTablesSongsTableB754D56B"
+                                },
+                                "\",{\"id\":\"songsStorage\",\"visible\":false}],[\"AWS/DynamoDB\",\"TableSizeBytes\",\"TableName\",\"",
+                                {
+                                    "Ref": "DynamoDBTablesUsersTable413E28CF"
+                                },
+                                "\",{\"id\":\"usersStorage\",\"visible\":false}],[\"AWS/DynamoDB\",\"TableSizeBytes\",\"TableName\",\"",
+                                {
+                                    "Ref": "DynamoDBTablesCategoriesTableD15F0F71"
+                                },
+                                "\",{\"id\":\"categoriesStorage\",\"visible\":false}]]}}]}"
+                            ]
+                        ]
+                    },
+                    "DashboardName": "SrujanaOnline-prod-Cost-Monitoring"
+                },
+                "Metadata": {
+                    "aws:cdk:path": "SrujanaOnlineBackendStackV2/CostMonitoring/CostMonitoringDashboard/Resource"
+                }
+            },
+            "LyricsStorageBucket2CE70AFD": {
+                "Type": "AWS::S3::Bucket",
+                "Properties": {
+                    "BucketEncryption": {
+                        "ServerSideEncryptionConfiguration": [
+                            {
+                                "ServerSideEncryptionByDefault": {
+                                    "SSEAlgorithm": "AES256"
+                                }
+                            }
+                        ]
+                    },
+                    "BucketName": "srujana-lyrics-prod-240191057233-1761372148229",
+                    "CorsConfiguration": {
+                        "CorsRules": [
+                            {
+                                "AllowedHeaders": [
+                                    "*"
+                                ],
+                                "AllowedMethods": [
+                                    "GET",
+                                    "PUT",
+                                    "POST"
+                                ],
+                                "AllowedOrigins": [
+                                    "https://d1xfxjajhxm5gs.cloudfront.net"
+                                ]
+                            }
+                        ]
+                    },
+                    "PublicAccessBlockConfiguration": {
+                        "BlockPublicAcls": true,
+                        "BlockPublicPolicy": true,
+                        "IgnorePublicAcls": true,
+                        "RestrictPublicBuckets": true
+                    },
+                    "Tags": [
+                        {
+                            "Key": "Environment",
+                            "Value": "prod"
+                        },
+                        {
+                            "Key": "ManagedBy",
+                            "Value": "CDK"
+                        },
+                        {
+                            "Key": "Project",
+                            "Value": "SrujanaOnline"
+                        }
+                    ]
+                },
+                "UpdateReplacePolicy": "Retain",
+                "DeletionPolicy": "Retain",
+                "Metadata": {
+                    "aws:cdk:path": "SrujanaOnlineBackendStackV2/LyricsStorageBucket/Resource"
+                }
+            },
+            "SrujanaOnlineApiLambdaExecutionRole297521D1": {
+                "Type": "AWS::IAM::Role",
+                "Properties": {
+                    "AssumeRolePolicyDocument": {
+                        "Statement": [
+                            {
+                                "Action": "sts:AssumeRole",
+                                "Effect": "Allow",
+                                "Principal": {
+                                    "Service": "lambda.amazonaws.com"
+                                }
+                            }
+                        ],
+                        "Version": "2012-10-17"
+                    },
+                    "ManagedPolicyArns": [
+                        {
+                            "Fn::Join": [
+                                "",
+                                [
+                                    "arn:",
+                                    {
+                                        "Ref": "AWS::Partition"
+                                    },
+                                    ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+                                ]
+                            ]
+                        }
+                    ],
+                    "Policies": [
+                        {
+                            "PolicyDocument": {
+                                "Statement": [
+                                    {
+                                        "Action": [
+                                            "s3:DeleteObject",
+                                            "s3:GetObject",
+                                            "s3:PutObject"
+                                        ],
+                                        "Effect": "Allow",
+                                        "Resource": [
+                                            {
+                                                "Fn::GetAtt": [
+                                                    "LyricsStorageBucket2CE70AFD",
+                                                    "Arn"
+                                                ]
+                                            },
+                                            {
+                                                "Fn::Join": [
+                                                    "",
+                                                    [
+                                                        {
+                                                            "Fn::GetAtt": [
+                                                                "LyricsStorageBucket2CE70AFD",
+                                                                "Arn"
+                                                            ]
+                                                        },
+                                                        "/*"
+                                                    ]
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "Version": "2012-10-17"
+                            },
+                            "PolicyName": "S3Access"
+                        },
+                        {
+                            "PolicyDocument": {
+                                "Statement": [
+                                    {
+                                        "Action": [
+                                            "dynamodb:BatchGetItem",
+                                            "dynamodb:BatchWriteItem",
+                                            "dynamodb:DeleteItem",
+                                            "dynamodb:GetItem",
+                                            "dynamodb:PutItem",
+                                            "dynamodb:Query",
+                                            "dynamodb:Scan",
+                                            "dynamodb:UpdateItem"
+                                        ],
+                                        "Effect": "Allow",
+                                        "Resource": [
+                                            {
+                                                "Fn::GetAtt": [
+                                                    "DynamoDBTablesCategoriesTableD15F0F71",
+                                                    "Arn"
+                                                ]
+                                            },
+                                            {
+                                                "Fn::GetAtt": [
+                                                    "DynamoDBTablesSongsTableB754D56B",
+                                                    "Arn"
+                                                ]
+                                            },
+                                            {
+                                                "Fn::GetAtt": [
+                                                    "DynamoDBTablesUsersTable413E28CF",
+                                                    "Arn"
+                                                ]
+                                            },
+                                            {
+                                                "Fn::Join": [
+                                                    "",
+                                                    [
+                                                        {
+                                                            "Fn::GetAtt": [
+                                                                "DynamoDBTablesSongsTableB754D56B",
+                                                                "Arn"
+                                                            ]
+                                                        },
+                                                        "/index/*"
+                                                    ]
+                                                ]
+                                            },
+                                            {
+                                                "Fn::Join": [
+                                                    "",
+                                                    [
+                                                        {
+                                                            "Fn::GetAtt": [
+                                                                "DynamoDBTablesUsersTable413E28CF",
+                                                                "Arn"
+                                                            ]
+                                                        },
+                                                        "/index/*"
+                                                    ]
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "Version": "2012-10-17"
+                            },
+                            "PolicyName": "DynamoDBAccess"
+                        }
+                    ],
+                    "Tags": [
+                        {
+                            "Key": "Component",
+                            "Value": "LambdaApi"
+                        },
+                        {
+                            "Key": "Environment",
+                            "Value": "prod"
+                        },
+                        {
+                            "Key": "ManagedBy",
+                            "Value": "CDK"
+                        },
+                        {
+                            "Key": "Project",
+                            "Value": "SrujanaOnline"
+                        }
+                    ]
+                },
+                "Metadata": {
+                    "aws:cdk:path": "SrujanaOnlineBackendStackV2/SrujanaOnlineApi/LambdaExecutionRole/Resource"
+                }
+            },
+            "SrujanaOnlineApiApiFunction23805B15": {
+                "Type": "AWS::Lambda::Function",
+                "Properties": {
+                    "Code": {
+                        "S3Bucket": "cdk-hnb659fds-assets-240191057233-ap-south-1",
+                        "S3Key": "161352b01c27a6262b4b73846f7d937bfd7f49eee128006deec263cdd4b0f3ed.zip"
+                    },
+                    "Description": "SrujanaOnline Backend API Lambda Function - prod",
+                    "Environment": {
+                        "Variables": {
+                            "NODE_ENV": "prod",
+                            "JWT_SECRET": "%<1X,J0o_qz1Ze-5.x|cjXzKI[8qNU!RC2k=Os>f&p7L-.%TNY6!Sc8r6CM}kJ<m;6i-KvBbOVijA)uX]pIzhcC8wwRpRtQ!8JpEF$^T<.S]o2dCYTTtP|MNjuqQ^O0&",
+                            "CORS_ORIGIN": "https://d1xfxjajhxm5gs.cloudfront.net",
+                            "LYRICS_BUCKET_NAME": {
+                                "Ref": "LyricsStorageBucket2CE70AFD"
+                            },
+                            "DYNAMODB_SONGS_TABLE": {
+                                "Ref": "DynamoDBTablesSongsTableB754D56B"
+                            },
+                            "DYNAMODB_USERS_TABLE": {
+                                "Ref": "DynamoDBTablesUsersTable413E28CF"
+                            },
+                            "DYNAMODB_CATEGORIES_TABLE": {
+                                "Ref": "DynamoDBTablesCategoriesTableD15F0F71"
+                            },
+                            "AWS_NODEJS_CONNECTION_REUSE_ENABLED": "1"
+                        }
+                    },
+                    "FunctionName": "srujana-online-api-prod-1761372148236",
+                    "Handler": "dist/lambda.handler",
+                    "MemorySize": 256,
+                    "Role": {
+                        "Fn::GetAtt": [
+                            "SrujanaOnlineApiLambdaExecutionRole297521D1",
+                            "Arn"
+                        ]
+                    },
+                    "Runtime": "nodejs18.x",
+                    "Tags": [
+                        {
+                            "Key": "Component",
+                            "Value": "LambdaApi"
+                        },
+                        {
+                            "Key": "Environment",
+                            "Value": "prod"
+                        },
+                        {
+                            "Key": "ManagedBy",
+                            "Value": "CDK"
+                        },
+                        {
+                            "Key": "Project",
+                            "Value": "SrujanaOnline"
+                        }
+                    ],
+                    "Timeout": 30
+                },
+                "DependsOn": [
+                    "SrujanaOnlineApiLambdaExecutionRole297521D1"
+                ],
+                "Metadata": {
+                    "aws:cdk:path": "SrujanaOnlineBackendStackV2/SrujanaOnlineApi/ApiFunction/Resource",
+                    "aws:asset:path": "asset.161352b01c27a6262b4b73846f7d937bfd7f49eee128006deec263cdd4b0f3ed",
+                    "aws:asset:is-bundled": false,
+                    "aws:asset:property": "Code"
+                }
+            },
+            "SrujanaOnlineApiApiFunctionLogGroup2104306A": {
+                "Type": "AWS::Logs::LogGroup",
+                "Properties": {
+                    "LogGroupName": {
+                        "Fn::Join": [
+                            "",
+                            [
+                                "/aws/lambda/",
+                                {
+                                    "Ref": "SrujanaOnlineApiApiFunction23805B15"
+                                }
+                            ]
+                        ]
+                    },
+                    "RetentionInDays": 731,
+                    "Tags": [
+                        {
+                            "Key": "Component",
+                            "Value": "LambdaApi"
+                        },
+                        {
+                            "Key": "Environment",
+                            "Value": "prod"
+                        },
+                        {
+                            "Key": "ManagedBy",
+                            "Value": "CDK"
+                        },
+                        {
+                            "Key": "Project",
+                            "Value": "SrujanaOnline"
+                        }
+                    ]
+                },
+                "UpdateReplacePolicy": "Retain",
+                "DeletionPolicy": "Retain",
+                "Metadata": {
+                    "aws:cdk:path": "SrujanaOnlineBackendStackV2/SrujanaOnlineApi/ApiFunction/LogGroup/Resource"
+                }
+            },
+            "SrujanaOnlineApiApiFunctionApiGatewayInvoke30B80BB0": {
+                "Type": "AWS::Lambda::Permission",
+                "Properties": {
+                    "Action": "lambda:InvokeFunction",
+                    "FunctionName": {
+                        "Fn::GetAtt": [
+                            "SrujanaOnlineApiApiFunction23805B15",
+                            "Arn"
+                        ]
+                    },
+                    "Principal": "apigateway.amazonaws.com",
+                    "SourceArn": {
+                        "Fn::Join": [
+                            "",
+                            [
+                                "arn:aws:execute-api:ap-south-1:240191057233:",
+                                {
+                                    "Ref": "SrujanaOnlineApi871F88B9"
+                                },
+                                "/*/*/*"
+                            ]
+                        ]
+                    }
+                },
+                "Metadata": {
+                    "aws:cdk:path": "SrujanaOnlineBackendStackV2/SrujanaOnlineApi/ApiFunction/ApiGatewayInvoke"
+                }
+            },
+            "SrujanaOnlineApi871F88B9": {
+                "Type": "AWS::ApiGateway::RestApi",
+                "Properties": {
+                    "Description": "SrujanaOnline Backend API",
+                    "EndpointConfiguration": {
+                        "Types": [
+                            "REGIONAL"
+                        ]
+                    },
+                    "Name": "srujana-online-api-prod-1761372148236-api",
+                    "Tags": [
+                        {
+                            "Key": "Component",
+                            "Value": "LambdaApi"
+                        },
+                        {
+                            "Key": "Environment",
+                            "Value": "prod"
+                        },
+                        {
+                            "Key": "ManagedBy",
+                            "Value": "CDK"
+                        },
+                        {
+                            "Key": "Project",
+                            "Value": "SrujanaOnline"
+                        }
+                    ]
+                },
+                "Metadata": {
+                    "aws:cdk:path": "SrujanaOnlineBackendStackV2/SrujanaOnlineApi/Api/Resource"
+                }
+            },
+            "SrujanaOnlineApiDeployment0A93E0016ea1e8b08d85c98c95b9d37b6089e490": {
+                "Type": "AWS::ApiGateway::Deployment",
+                "Properties": {
+                    "Description": "SrujanaOnline Backend API",
+                    "RestApiId": {
+                        "Ref": "SrujanaOnlineApi871F88B9"
+                    }
+                },
+                "DependsOn": [
+                    "SrujanaOnlineApi4xxResponse7714D54D",
+                    "SrujanaOnlineApi5xxResponse908FBEA8",
+                    "SrujanaOnlineApiproxyANY04C003A6",
+                    "SrujanaOnlineApiproxyOPTIONSDA84CCEB",
+                    "SrujanaOnlineApiproxy6DB1E1D4",
+                    "SrujanaOnlineApiANY7C75748C",
+                    "SrujanaOnlineApihealthGETB622C07D",
+                    "SrujanaOnlineApihealthOPTIONSE67CFB42",
+                    "SrujanaOnlineApihealthD1206C59",
+                    "SrujanaOnlineApiOPTIONSA16909A2"
+                ],
+                "Metadata": {
+                    "aws:cdk:path": "SrujanaOnlineBackendStackV2/SrujanaOnlineApi/Api/Deployment/Resource",
+                    "aws:cdk:do-not-refactor": true
+                }
+            },
+            "SrujanaOnlineApiDeploymentStageprodA3286BD2": {
+                "Type": "AWS::ApiGateway::Stage",
+                "Properties": {
+                    "DeploymentId": {
+                        "Ref": "SrujanaOnlineApiDeployment0A93E0016ea1e8b08d85c98c95b9d37b6089e490"
+                    },
+                    "MethodSettings": [
+                        {
+                            "DataTraceEnabled": false,
+                            "HttpMethod": "*",
+                            "LoggingLevel": "OFF",
+                            "MetricsEnabled": false,
+                            "ResourcePath": "/*",
+                            "ThrottlingBurstLimit": 1000,
+                            "ThrottlingRateLimit": 500
+                        }
+                    ],
+                    "RestApiId": {
+                        "Ref": "SrujanaOnlineApi871F88B9"
+                    },
+                    "StageName": "prod",
+                    "Tags": [
+                        {
+                            "Key": "Component",
+                            "Value": "LambdaApi"
+                        },
+                        {
+                            "Key": "Environment",
+                            "Value": "prod"
+                        },
+                        {
+                            "Key": "ManagedBy",
+                            "Value": "CDK"
+                        },
+                        {
+                            "Key": "Project",
+                            "Value": "SrujanaOnline"
+                        }
+                    ],
+                    "TracingEnabled": false
+                },
+                "Metadata": {
+                    "aws:cdk:path": "SrujanaOnlineBackendStackV2/SrujanaOnlineApi/Api/DeploymentStage.prod/Resource"
+                }
+            },
+            "SrujanaOnlineApiOPTIONSA16909A2": {
+                "Type": "AWS::ApiGateway::Method",
+                "Properties": {
+                    "ApiKeyRequired": false,
+                    "AuthorizationType": "NONE",
+                    "HttpMethod": "OPTIONS",
+                    "Integration": {
+                        "IntegrationResponses": [
+                            {
+                                "ResponseParameters": {
+                                    "method.response.header.Access-Control-Allow-Headers": "'Content-Type,Authorization'",
+                                    "method.response.header.Access-Control-Allow-Origin": "'https://d1xfxjajhxm5gs.cloudfront.net'",
+                                    "method.response.header.Vary": "'Origin'",
+                                    "method.response.header.Access-Control-Allow-Methods": "'GET,POST,PUT,DELETE,OPTIONS'",
+                                    "method.response.header.Access-Control-Allow-Credentials": "'true'"
+                                },
+                                "StatusCode": "204"
+                            }
+                        ],
+                        "RequestTemplates": {
+                            "application/json": "{ statusCode: 200 }"
+                        },
+                        "Type": "MOCK"
+                    },
+                    "MethodResponses": [
+                        {
+                            "ResponseParameters": {
+                                "method.response.header.Access-Control-Allow-Headers": true,
+                                "method.response.header.Access-Control-Allow-Origin": true,
+                                "method.response.header.Vary": true,
+                                "method.response.header.Access-Control-Allow-Methods": true,
+                                "method.response.header.Access-Control-Allow-Credentials": true
+                            },
+                            "StatusCode": "204"
+                        }
+                    ],
+                    "ResourceId": {
+                        "Fn::GetAtt": [
+                            "SrujanaOnlineApi871F88B9",
+                            "RootResourceId"
+                        ]
+                    },
+                    "RestApiId": {
+                        "Ref": "SrujanaOnlineApi871F88B9"
+                    }
+                },
+                "Metadata": {
+                    "aws:cdk:path": "SrujanaOnlineBackendStackV2/SrujanaOnlineApi/Api/Default/OPTIONS/Resource"
+                }
+            },
+            "SrujanaOnlineApiproxy6DB1E1D4": {
+                "Type": "AWS::ApiGateway::Resource",
+                "Properties": {
+                    "ParentId": {
+                        "Fn::GetAtt": [
+                            "SrujanaOnlineApi871F88B9",
+                            "RootResourceId"
+                        ]
+                    },
+                    "PathPart": "{proxy+}",
+                    "RestApiId": {
+                        "Ref": "SrujanaOnlineApi871F88B9"
+                    }
+                },
+                "Metadata": {
+                    "aws:cdk:path": "SrujanaOnlineBackendStackV2/SrujanaOnlineApi/Api/Default/{proxy+}/Resource"
+                }
+            },
+            "SrujanaOnlineApiproxyOPTIONSDA84CCEB": {
+                "Type": "AWS::ApiGateway::Method",
+                "Properties": {
+                    "ApiKeyRequired": false,
+                    "AuthorizationType": "NONE",
+                    "HttpMethod": "OPTIONS",
+                    "Integration": {
+                        "IntegrationResponses": [
+                            {
+                                "ResponseParameters": {
+                                    "method.response.header.Access-Control-Allow-Headers": "'Content-Type,Authorization'",
+                                    "method.response.header.Access-Control-Allow-Origin": "'https://d1xfxjajhxm5gs.cloudfront.net'",
+                                    "method.response.header.Vary": "'Origin'",
+                                    "method.response.header.Access-Control-Allow-Methods": "'GET,POST,PUT,DELETE,OPTIONS'",
+                                    "method.response.header.Access-Control-Allow-Credentials": "'true'"
+                                },
+                                "StatusCode": "204"
+                            }
+                        ],
+                        "RequestTemplates": {
+                            "application/json": "{ statusCode: 200 }"
+                        },
+                        "Type": "MOCK"
+                    },
+                    "MethodResponses": [
+                        {
+                            "ResponseParameters": {
+                                "method.response.header.Access-Control-Allow-Headers": true,
+                                "method.response.header.Access-Control-Allow-Origin": true,
+                                "method.response.header.Vary": true,
+                                "method.response.header.Access-Control-Allow-Methods": true,
+                                "method.response.header.Access-Control-Allow-Credentials": true
+                            },
+                            "StatusCode": "204"
+                        }
+                    ],
+                    "ResourceId": {
+                        "Ref": "SrujanaOnlineApiproxy6DB1E1D4"
+                    },
+                    "RestApiId": {
+                        "Ref": "SrujanaOnlineApi871F88B9"
+                    }
+                },
+                "Metadata": {
+                    "aws:cdk:path": "SrujanaOnlineBackendStackV2/SrujanaOnlineApi/Api/Default/{proxy+}/OPTIONS/Resource"
+                }
+            },
+            "SrujanaOnlineApiproxyANYApiPermissionSrujanaOnlineBackendStackV2SrujanaOnlineApi038BF634ANYproxy5164C89A": {
+                "Type": "AWS::Lambda::Permission",
+                "Properties": {
+                    "Action": "lambda:InvokeFunction",
+                    "FunctionName": {
+                        "Fn::GetAtt": [
+                            "SrujanaOnlineApiApiFunction23805B15",
+                            "Arn"
+                        ]
+                    },
+                    "Principal": "apigateway.amazonaws.com",
+                    "SourceArn": {
+                        "Fn::Join": [
+                            "",
+                            [
+                                "arn:aws:execute-api:ap-south-1:240191057233:",
+                                {
+                                    "Ref": "SrujanaOnlineApi871F88B9"
+                                },
+                                "/",
+                                {
+                                    "Ref": "SrujanaOnlineApiDeploymentStageprodA3286BD2"
+                                },
+                                "/*/*"
+                            ]
+                        ]
+                    }
+                },
+                "Metadata": {
+                    "aws:cdk:path": "SrujanaOnlineBackendStackV2/SrujanaOnlineApi/Api/Default/{proxy+}/ANY/ApiPermission.SrujanaOnlineBackendStackV2SrujanaOnlineApi038BF634.ANY..{proxy+}"
+                }
+            },
+            "SrujanaOnlineApiproxyANYApiPermissionTestSrujanaOnlineBackendStackV2SrujanaOnlineApi038BF634ANYproxy00A0D6DC": {
+                "Type": "AWS::Lambda::Permission",
+                "Properties": {
+                    "Action": "lambda:InvokeFunction",
+                    "FunctionName": {
+                        "Fn::GetAtt": [
+                            "SrujanaOnlineApiApiFunction23805B15",
+                            "Arn"
+                        ]
+                    },
+                    "Principal": "apigateway.amazonaws.com",
+                    "SourceArn": {
+                        "Fn::Join": [
+                            "",
+                            [
+                                "arn:aws:execute-api:ap-south-1:240191057233:",
+                                {
+                                    "Ref": "SrujanaOnlineApi871F88B9"
+                                },
+                                "/test-invoke-stage/*/*"
+                            ]
+                        ]
+                    }
+                },
+                "Metadata": {
+                    "aws:cdk:path": "SrujanaOnlineBackendStackV2/SrujanaOnlineApi/Api/Default/{proxy+}/ANY/ApiPermission.Test.SrujanaOnlineBackendStackV2SrujanaOnlineApi038BF634.ANY..{proxy+}"
+                }
+            },
+            "SrujanaOnlineApiproxyANY04C003A6": {
+                "Type": "AWS::ApiGateway::Method",
+                "Properties": {
+                    "AuthorizationType": "NONE",
+                    "HttpMethod": "ANY",
+                    "Integration": {
+                        "IntegrationHttpMethod": "POST",
+                        "RequestTemplates": {
+                            "application/json": "{ \"statusCode\": \"200\" }"
+                        },
+                        "Type": "AWS_PROXY",
+                        "Uri": {
+                            "Fn::Join": [
+                                "",
+                                [
+                                    "arn:aws:apigateway:ap-south-1:lambda:path/2015-03-31/functions/",
+                                    {
+                                        "Fn::GetAtt": [
+                                            "SrujanaOnlineApiApiFunction23805B15",
+                                            "Arn"
+                                        ]
+                                    },
+                                    "/invocations"
+                                ]
+                            ]
+                        }
+                    },
+                    "ResourceId": {
+                        "Ref": "SrujanaOnlineApiproxy6DB1E1D4"
+                    },
+                    "RestApiId": {
+                        "Ref": "SrujanaOnlineApi871F88B9"
+                    }
+                },
+                "Metadata": {
+                    "aws:cdk:path": "SrujanaOnlineBackendStackV2/SrujanaOnlineApi/Api/Default/{proxy+}/ANY/Resource"
+                }
+            },
+            "SrujanaOnlineApiANY7C75748C": {
+                "Type": "AWS::ApiGateway::Method",
+                "Properties": {
+                    "AuthorizationType": "NONE",
+                    "HttpMethod": "ANY",
+                    "Integration": {
+                        "Type": "MOCK"
+                    },
+                    "ResourceId": {
+                        "Fn::GetAtt": [
+                            "SrujanaOnlineApi871F88B9",
+                            "RootResourceId"
+                        ]
+                    },
+                    "RestApiId": {
+                        "Ref": "SrujanaOnlineApi871F88B9"
+                    }
+                },
+                "Metadata": {
+                    "aws:cdk:path": "SrujanaOnlineBackendStackV2/SrujanaOnlineApi/Api/Default/ANY/Resource"
+                }
+            },
+            "SrujanaOnlineApihealthD1206C59": {
+                "Type": "AWS::ApiGateway::Resource",
+                "Properties": {
+                    "ParentId": {
+                        "Fn::GetAtt": [
+                            "SrujanaOnlineApi871F88B9",
+                            "RootResourceId"
+                        ]
+                    },
+                    "PathPart": "health",
+                    "RestApiId": {
+                        "Ref": "SrujanaOnlineApi871F88B9"
+                    }
+                },
+                "Metadata": {
+                    "aws:cdk:path": "SrujanaOnlineBackendStackV2/SrujanaOnlineApi/Api/Default/health/Resource"
+                }
+            },
+            "SrujanaOnlineApihealthOPTIONSE67CFB42": {
+                "Type": "AWS::ApiGateway::Method",
+                "Properties": {
+                    "ApiKeyRequired": false,
+                    "AuthorizationType": "NONE",
+                    "HttpMethod": "OPTIONS",
+                    "Integration": {
+                        "IntegrationResponses": [
+                            {
+                                "ResponseParameters": {
+                                    "method.response.header.Access-Control-Allow-Headers": "'Content-Type,Authorization'",
+                                    "method.response.header.Access-Control-Allow-Origin": "'https://d1xfxjajhxm5gs.cloudfront.net'",
+                                    "method.response.header.Vary": "'Origin'",
+                                    "method.response.header.Access-Control-Allow-Methods": "'GET,POST,PUT,DELETE,OPTIONS'",
+                                    "method.response.header.Access-Control-Allow-Credentials": "'true'"
+                                },
+                                "StatusCode": "204"
+                            }
+                        ],
+                        "RequestTemplates": {
+                            "application/json": "{ statusCode: 200 }"
+                        },
+                        "Type": "MOCK"
+                    },
+                    "MethodResponses": [
+                        {
+                            "ResponseParameters": {
+                                "method.response.header.Access-Control-Allow-Headers": true,
+                                "method.response.header.Access-Control-Allow-Origin": true,
+                                "method.response.header.Vary": true,
+                                "method.response.header.Access-Control-Allow-Methods": true,
+                                "method.response.header.Access-Control-Allow-Credentials": true
+                            },
+                            "StatusCode": "204"
+                        }
+                    ],
+                    "ResourceId": {
+                        "Ref": "SrujanaOnlineApihealthD1206C59"
+                    },
+                    "RestApiId": {
+                        "Ref": "SrujanaOnlineApi871F88B9"
+                    }
+                },
+                "Metadata": {
+                    "aws:cdk:path": "SrujanaOnlineBackendStackV2/SrujanaOnlineApi/Api/Default/health/OPTIONS/Resource"
+                }
+            },
+            "SrujanaOnlineApihealthGETApiPermissionSrujanaOnlineBackendStackV2SrujanaOnlineApi038BF634GEThealth29A7755F": {
+                "Type": "AWS::Lambda::Permission",
+                "Properties": {
+                    "Action": "lambda:InvokeFunction",
+                    "FunctionName": {
+                        "Fn::GetAtt": [
+                            "SrujanaOnlineApiApiFunction23805B15",
+                            "Arn"
+                        ]
+                    },
+                    "Principal": "apigateway.amazonaws.com",
+                    "SourceArn": {
+                        "Fn::Join": [
+                            "",
+                            [
+                                "arn:aws:execute-api:ap-south-1:240191057233:",
+                                {
+                                    "Ref": "SrujanaOnlineApi871F88B9"
+                                },
+                                "/",
+                                {
+                                    "Ref": "SrujanaOnlineApiDeploymentStageprodA3286BD2"
+                                },
+                                "/GET/health"
+                            ]
+                        ]
+                    }
+                },
+                "Metadata": {
+                    "aws:cdk:path": "SrujanaOnlineBackendStackV2/SrujanaOnlineApi/Api/Default/health/GET/ApiPermission.SrujanaOnlineBackendStackV2SrujanaOnlineApi038BF634.GET..health"
+                }
+            },
+            "SrujanaOnlineApihealthGETApiPermissionTestSrujanaOnlineBackendStackV2SrujanaOnlineApi038BF634GEThealth8CC2C476": {
+                "Type": "AWS::Lambda::Permission",
+                "Properties": {
+                    "Action": "lambda:InvokeFunction",
+                    "FunctionName": {
+                        "Fn::GetAtt": [
+                            "SrujanaOnlineApiApiFunction23805B15",
+                            "Arn"
+                        ]
+                    },
+                    "Principal": "apigateway.amazonaws.com",
+                    "SourceArn": {
+                        "Fn::Join": [
+                            "",
+                            [
+                                "arn:aws:execute-api:ap-south-1:240191057233:",
+                                {
+                                    "Ref": "SrujanaOnlineApi871F88B9"
+                                },
+                                "/test-invoke-stage/GET/health"
+                            ]
+                        ]
+                    }
+                },
+                "Metadata": {
+                    "aws:cdk:path": "SrujanaOnlineBackendStackV2/SrujanaOnlineApi/Api/Default/health/GET/ApiPermission.Test.SrujanaOnlineBackendStackV2SrujanaOnlineApi038BF634.GET..health"
+                }
+            },
+            "SrujanaOnlineApihealthGETB622C07D": {
+                "Type": "AWS::ApiGateway::Method",
+                "Properties": {
+                    "AuthorizationType": "NONE",
+                    "HttpMethod": "GET",
+                    "Integration": {
+                        "IntegrationHttpMethod": "POST",
+                        "RequestTemplates": {
+                            "application/json": "{ \"statusCode\": \"200\" }"
+                        },
+                        "Type": "AWS_PROXY",
+                        "Uri": {
+                            "Fn::Join": [
+                                "",
+                                [
+                                    "arn:aws:apigateway:ap-south-1:lambda:path/2015-03-31/functions/",
+                                    {
+                                        "Fn::GetAtt": [
+                                            "SrujanaOnlineApiApiFunction23805B15",
+                                            "Arn"
+                                        ]
+                                    },
+                                    "/invocations"
+                                ]
+                            ]
+                        }
+                    },
+                    "ResourceId": {
+                        "Ref": "SrujanaOnlineApihealthD1206C59"
+                    },
+                    "RestApiId": {
+                        "Ref": "SrujanaOnlineApi871F88B9"
+                    }
+                },
+                "Metadata": {
+                    "aws:cdk:path": "SrujanaOnlineBackendStackV2/SrujanaOnlineApi/Api/Default/health/GET/Resource"
+                }
+            },
+            "SrujanaOnlineApi4xxResponse7714D54D": {
+                "Type": "AWS::ApiGateway::GatewayResponse",
+                "Properties": {
+                    "ResponseParameters": {
+                        "gatewayresponse.header.Access-Control-Allow-Origin": "'*'",
+                        "gatewayresponse.header.Access-Control-Allow-Headers": "'*'"
+                    },
+                    "ResponseTemplates": {
+                        "application/json": "{\"message\":\"$context.error.messageString\",\"requestId\":\"$context.requestId\"}"
+                    },
+                    "ResponseType": "DEFAULT_4XX",
+                    "RestApiId": {
+                        "Ref": "SrujanaOnlineApi871F88B9"
+                    }
+                },
+                "Metadata": {
+                    "aws:cdk:path": "SrujanaOnlineBackendStackV2/SrujanaOnlineApi/Api/4xxResponse/Resource"
+                }
+            },
+            "SrujanaOnlineApi5xxResponse908FBEA8": {
+                "Type": "AWS::ApiGateway::GatewayResponse",
+                "Properties": {
+                    "ResponseParameters": {
+                        "gatewayresponse.header.Access-Control-Allow-Origin": "'*'",
+                        "gatewayresponse.header.Access-Control-Allow-Headers": "'*'"
+                    },
+                    "ResponseTemplates": {
+                        "application/json": "{\"message\":\"Internal Server Error\",\"requestId\":\"$context.requestId\"}"
+                    },
+                    "ResponseType": "DEFAULT_5XX",
+                    "RestApiId": {
+                        "Ref": "SrujanaOnlineApi871F88B9"
+                    }
+                },
+                "Metadata": {
+                    "aws:cdk:path": "SrujanaOnlineBackendStackV2/SrujanaOnlineApi/Api/5xxResponse/Resource"
+                }
+            },
+            "CDKMetadata": {
+                "Type": "AWS::CDK::Metadata",
+                "Properties": {
+                    "Analytics": "v2:deflate64:H4sIAAAAAAAA/+1YW2/bNhT+LeVjwWpZir34TYldz6gTG7bXPhhBcEwey2woUiOppKqg/z6QEm3ZbYcGuzTr8pCIOiTP5TtX+Tw5//mX5OwFPNhXjN+9kmKT1EsH7I7Cg72trbJJvdKFYOuaOP+8hhzJgLwklHBhCwnVntLQbzhzQy+3KnBsKK8U5JpvknoFG4lehH/2rhdgnHBCq7dYkUFN1GHLVYVfLklDidXG/fmJjZBSqOxKc0+aL2bvJsvJ7Ho0JJQYBH4JBTDhqu7qgxEOT2iFFspN1ErkuECm79FUZLAFadGzyPU9yLmWgvnzBh0IRShBxUxVeAvIgKTvl7dX6XU6DmKtMwg5GZDr0fvb9Hp4O5sObydX6Xi0DFAC52OpNyCXyLTiYKqJ4viRDNY1EX71eJy+1VKjPyDz7Fbt5XQ6Jc3Nk1Xq/xM1zy74/i5oK5i3t6FM6pI/gGO7pE4lmHxdkxydEcyb9ABGCZXZrjoStzNod1ryTjG8B1mClzFHIzS30X6D4K6EtUJlQ3BABkRpd2EQ2E6ojFACXtYQLTMi6vgyBkfQI2UteV23/nlW6tFKPavxBNV4MpESqkAg0yHY3UaD4eua8Ljuz0C4hVK6iXJo7kH2+b4XPENnQ+0+sozuX9+dR4LgbtetdyiynYsYeEr7d/M38+3s3FvY0E0ZOCeXW3URltS+TuqLkt2hW9dkExY944/q6PJ1b/7ZSM3u5uVGCpYyhjYq+NWSzLRpLQIp9QPyK3S74OA1GY9WhJL5b+H/bLkiNzSemhmRCRWZd8RfETiaLogiaJfa2EUp8Z+QcXBQALTFi7aPC7C4vmmogDypFzoMwmBtmSO/CK2xMEIxUYBMGdOlclFOOOMvxMhsJeWgIEMeABTYQtanValRcRgnQkmh8HB2P6N7vg2VkG84JPWbUgUZ65psu2XPyaZUTuzfdqC4RNO9sbZzt7FwL4xWOe5NMFrum77IUZdxI8dcm2opPh2S6DgxfUYD85k7IENhfTvmMatGfTnrk9T4ITaDh6JP/HqOJvfFTauG2te3YK1P0tQ/qNSZTeqpzsZGl8W6JrJbnnyVxRMNhUJk4PABqqReoHVpIdY1Me3qqLKdOqWrdT6V5ga30peTWThgfSSH1PhCtuzT7EDqp09HujTIUTkB0pKBMyU2XmAhddUTYR1k/UlU6iwTKpviPfrSO3vzxqsJDlYGGI5UGzlxHmwbjT0lu53RzvlB9KI01k1FLmKkHrYW4PBopw3QY16NTwMeRtJLrbYiKw20+NVh7g2lZjEaT2bX6ZTcNF0yttDTYbDWR4PvNZ+hD4XYF1FfNA/HYxkKQbXSU50JBnLCDy32h6S33WuPAl364AjQRVKH11OPmmBI0J4u0OrSMAxtw1cD2mZPm6FhKxZi54p2ryMI5TCL8RYoupebpdtpIz75yt1/m8TbkQS9L8DQcKAQb7Fa4O+lMD3zv3w+oLXTfIG20Mp2/ck6cKW9PPQK023PwUCOrtesO2dfHXF5LBP6DNa/BVZXd74rh2eHPRLuUG/aC3Ru9McqVp117X/bORTO3sfNMbtuo+UxO3Hl3sJuqKkD8T/iooDvt4EAqop2tvPKZ6bf7Bt8gJd+DecC3G4OxkX3jNv5LBpxGM+Of0PrW3I8UTnMCwkOj/LrLzAIZpxo1TQHe3pfqWGGpWE49S1NqMzfnZWuKF1DleaYfLA/3Z+fJ+dnydmLD1aIV90nRrJon38Af/T3DbkYAAA="
+                },
+                "Metadata": {
+                    "aws:cdk:path": "SrujanaOnlineBackendStackV2/CDKMetadata/Default"
+                }
+            }
+        },
+        "Outputs": {
+            "SrujanaOnlineApiEndpoint66D8DDE1": {
+                "Value": {
+                    "Fn::Join": [
+                        "",
+                        [
+                            "https://",
+                            {
+                                "Ref": "SrujanaOnlineApi871F88B9"
+                            },
+                            ".execute-api.ap-south-1.",
+                            {
+                                "Ref": "AWS::URLSuffix"
+                            },
+                            "/",
+                            {
+                                "Ref": "SrujanaOnlineApiDeploymentStageprodA3286BD2"
+                            },
+                            "/"
+                        ]
+                    ]
+                }
+            },
+            "ApiUrl": {
+                "Description": "API Gateway URL",
+                "Value": {
+                    "Fn::Join": [
+                        "",
+                        [
+                            "https://",
+                            {
+                                "Ref": "SrujanaOnlineApi871F88B9"
+                            },
+                            ".execute-api.ap-south-1.",
+                            {
+                                "Ref": "AWS::URLSuffix"
+                            },
+                            "/",
+                            {
+                                "Ref": "SrujanaOnlineApiDeploymentStageprodA3286BD2"
+                            },
+                            "/"
+                        ]
+                    ]
+                },
+                "Export": {
+                    "Name": "SrujanaOnlineBackendStackV2-ApiUrl"
+                }
+            },
+            "LyricsBucketName": {
+                "Description": "S3 Bucket for lyrics storage",
+                "Value": {
+                    "Ref": "LyricsStorageBucket2CE70AFD"
+                },
+                "Export": {
+                    "Name": "SrujanaOnlineBackendStackV2-LyricsBucketName"
+                }
+            },
+            "LambdaFunctionName": {
+                "Description": "Lambda function name",
+                "Value": {
+                    "Ref": "SrujanaOnlineApiApiFunction23805B15"
+                },
+                "Export": {
+                    "Name": "SrujanaOnlineBackendStackV2-LambdaFunctionName"
+                }
+            },
+            "DynamoDBSongsTable": {
+                "Description": "DynamoDB Songs table name",
+                "Value": {
+                    "Ref": "DynamoDBTablesSongsTableB754D56B"
+                },
+                "Export": {
+                    "Name": "SrujanaOnlineBackendStackV2-DynamoDBSongsTable"
+                }
+            },
+            "DynamoDBUsersTable": {
+                "Description": "DynamoDB Users table name",
+                "Value": {
+                    "Ref": "DynamoDBTablesUsersTable413E28CF"
+                },
+                "Export": {
+                    "Name": "SrujanaOnlineBackendStackV2-DynamoDBUsersTable"
+                }
+            },
+            "DynamoDBCategoriesTable": {
+                "Description": "DynamoDB Categories table name",
+                "Value": {
+                    "Ref": "DynamoDBTablesCategoriesTableD15F0F71"
+                },
+                "Export": {
+                    "Name": "SrujanaOnlineBackendStackV2-DynamoDBCategoriesTable"
+                }
+            },
+            "AlertTopicArn": {
+                "Description": "SNS topic for cost alerts",
+                "Value": {
+                    "Ref": "CostAlertTopic839A4E50"
+                },
+                "Export": {
+                    "Name": "SrujanaOnlineBackendStackV2-AlertTopicArn"
+                }
+            },
+            "CostDashboardName": {
+                "Description": "CloudWatch dashboard for cost monitoring",
+                "Value": {
+                    "Ref": "CostMonitoringCostMonitoringDashboard26154F23"
+                },
+                "Export": {
+                    "Name": "SrujanaOnlineBackendStackV2-CostDashboardName"
+                }
+            },
+            "BudgetName": {
+                "Description": "AWS Budget for monthly cost tracking",
+                "Value": {
+                    "Ref": "CostMonitoringMonthlyBudget518C4D1A"
+                },
+                "Export": {
+                    "Name": "SrujanaOnlineBackendStackV2-BudgetName"
+                }
+            },
+            "ExportsOutputRefSrujanaOnlineApi871F88B93C7A698E": {
+                "Value": {
+                    "Ref": "SrujanaOnlineApi871F88B9"
+                },
+                "Export": {
+                    "Name": "SrujanaOnlineBackendStackV2:ExportsOutputRefSrujanaOnlineApi871F88B93C7A698E"
+                }
+            },
+            "ExportsOutputRefSrujanaOnlineApiDeploymentStageprodA3286BD26252D255": {
+                "Value": {
+                    "Ref": "SrujanaOnlineApiDeploymentStageprodA3286BD2"
+                },
+                "Export": {
+                    "Name": "SrujanaOnlineBackendStackV2:ExportsOutputRefSrujanaOnlineApiDeploymentStageprodA3286BD26252D255"
+                }
+            }
+        },
+        "Parameters": {
+            "BootstrapVersion": {
+                "Type": "AWS::SSM::Parameter::Value<String>",
+                "Default": "/cdk-bootstrap/hnb659fds/version",
+                "Description": "Version of the CDK Bootstrap resources in this environment, automatically retrieved from SSM Parameter Store. [cdk:skip]"
+            }
+        },
+        "Rules": {
+            "CheckBootstrapVersion": {
+                "Assertions": [
+                    {
+                        "Assert": {
+                            "Fn::Not": [
+                                {
+                                    "Fn::Contains": [
+                                        [
+                                            "1",
+                                            "2",
+                                            "3",
+                                            "4",
+                                            "5"
+                                        ],
+                                        {
+                                            "Ref": "BootstrapVersion"
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        "AssertDescription": "CDK bootstrap stack version 6 required. Please run 'cdk bootstrap' with a recent version of the CDK CLI."
+                    }
+                ]
+            }
+        }
+    },
+    "StagesAvailable": [
+        "Original",
+        "Processed"
+    ]
+}

@@ -1,0 +1,560 @@
+{
+    "TemplateBody": {
+        "Description": "SrujanaOnline Frontend Infrastructure - S3, CloudFront",
+        "Resources": {
+            "SrujanaOnlineWebsiteWebsiteBucket3B2F50F8": {
+                "Type": "AWS::S3::Bucket",
+                "Properties": {
+                    "BucketEncryption": {
+                        "ServerSideEncryptionConfiguration": [
+                            {
+                                "ServerSideEncryptionByDefault": {
+                                    "SSEAlgorithm": "AES256"
+                                }
+                            }
+                        ]
+                    },
+                    "BucketName": "srujana-frontend-prod-240191057233",
+                    "CorsConfiguration": {
+                        "CorsRules": [
+                            {
+                                "AllowedHeaders": [
+                                    "*"
+                                ],
+                                "AllowedMethods": [
+                                    "GET",
+                                    "HEAD",
+                                    "PUT",
+                                    "POST"
+                                ],
+                                "AllowedOrigins": [
+                                    "*"
+                                ],
+                                "MaxAge": 3000
+                            }
+                        ]
+                    },
+                    "PublicAccessBlockConfiguration": {
+                        "BlockPublicAcls": true,
+                        "BlockPublicPolicy": true,
+                        "IgnorePublicAcls": true,
+                        "RestrictPublicBuckets": true
+                    },
+                    "Tags": [
+                        {
+                            "Key": "Component",
+                            "Value": "StaticWebsite"
+                        },
+                        {
+                            "Key": "Environment",
+                            "Value": "prod"
+                        },
+                        {
+                            "Key": "ManagedBy",
+                            "Value": "CDK"
+                        },
+                        {
+                            "Key": "Project",
+                            "Value": "SrujanaOnline"
+                        }
+                    ],
+                    "WebsiteConfiguration": {
+                        "ErrorDocument": "index.html",
+                        "IndexDocument": "index.html"
+                    }
+                },
+                "UpdateReplacePolicy": "Retain",
+                "DeletionPolicy": "Retain",
+                "Metadata": {
+                    "aws:cdk:path": "SrujanaOnlineFrontendStackV2/SrujanaOnlineWebsite/WebsiteBucket/Resource"
+                }
+            },
+            "SrujanaOnlineWebsiteWebsiteBucketPolicy63B48CA8": {
+                "Type": "AWS::S3::BucketPolicy",
+                "Properties": {
+                    "Bucket": {
+                        "Ref": "SrujanaOnlineWebsiteWebsiteBucket3B2F50F8"
+                    },
+                    "PolicyDocument": {
+                        "Statement": [
+                            {
+                                "Action": "s3:GetObject",
+                                "Effect": "Allow",
+                                "Principal": {
+                                    "CanonicalUser": {
+                                        "Fn::GetAtt": [
+                                            "SrujanaOnlineWebsiteOAI9F0DF9F5",
+                                            "S3CanonicalUserId"
+                                        ]
+                                    }
+                                },
+                                "Resource": {
+                                    "Fn::Join": [
+                                        "",
+                                        [
+                                            {
+                                                "Fn::GetAtt": [
+                                                    "SrujanaOnlineWebsiteWebsiteBucket3B2F50F8",
+                                                    "Arn"
+                                                ]
+                                            },
+                                            "/*"
+                                        ]
+                                    ]
+                                },
+                                "Sid": "AllowCloudFrontAccess"
+                            },
+                            {
+                                "Action": "s3:GetObject",
+                                "Effect": "Allow",
+                                "Principal": {
+                                    "CanonicalUser": {
+                                        "Fn::GetAtt": [
+                                            "SrujanaOnlineWebsiteOAI9F0DF9F5",
+                                            "S3CanonicalUserId"
+                                        ]
+                                    }
+                                },
+                                "Resource": {
+                                    "Fn::Join": [
+                                        "",
+                                        [
+                                            {
+                                                "Fn::GetAtt": [
+                                                    "SrujanaOnlineWebsiteWebsiteBucket3B2F50F8",
+                                                    "Arn"
+                                                ]
+                                            },
+                                            "/*"
+                                        ]
+                                    ]
+                                }
+                            }
+                        ],
+                        "Version": "2012-10-17"
+                    }
+                },
+                "Metadata": {
+                    "aws:cdk:path": "SrujanaOnlineFrontendStackV2/SrujanaOnlineWebsite/WebsiteBucket/Policy/Resource"
+                }
+            },
+            "SrujanaOnlineWebsiteOAI9F0DF9F5": {
+                "Type": "AWS::CloudFront::CloudFrontOriginAccessIdentity",
+                "Properties": {
+                    "CloudFrontOriginAccessIdentityConfig": {
+                        "Comment": "OAI for SrujanaOnline Frontend - prod"
+                    }
+                },
+                "Metadata": {
+                    "aws:cdk:path": "SrujanaOnlineFrontendStackV2/SrujanaOnlineWebsite/OAI/Resource"
+                }
+            },
+            "SrujanaOnlineWebsiteDistributionE107F69A": {
+                "Type": "AWS::CloudFront::Distribution",
+                "Properties": {
+                    "DistributionConfig": {
+                        "Comment": "SrujanaOnline Frontend Distribution - prod",
+                        "CustomErrorResponses": [
+                            {
+                                "ErrorCachingMinTTL": 60,
+                                "ErrorCode": 404,
+                                "ResponseCode": 200,
+                                "ResponsePagePath": "/index.html"
+                            },
+                            {
+                                "ErrorCachingMinTTL": 60,
+                                "ErrorCode": 403,
+                                "ResponseCode": 200,
+                                "ResponsePagePath": "/index.html"
+                            }
+                        ],
+                        "DefaultCacheBehavior": {
+                            "AllowedMethods": [
+                                "GET",
+                                "HEAD",
+                                "OPTIONS"
+                            ],
+                            "CachePolicyId": "658327ea-f89d-4fab-a63d-7e88639e58f6",
+                            "CachedMethods": [
+                                "GET",
+                                "HEAD",
+                                "OPTIONS"
+                            ],
+                            "Compress": true,
+                            "ResponseHeadersPolicyId": "67f7725c-6f97-4210-82d7-5512b31e9d03",
+                            "TargetOriginId": "SrujanaOnlineFrontendStackV2SrujanaOnlineWebsiteDistributionOrigin1A51DB61B",
+                            "ViewerProtocolPolicy": "redirect-to-https"
+                        },
+                        "DefaultRootObject": "index.html",
+                        "Enabled": true,
+                        "HttpVersion": "http2",
+                        "IPV6Enabled": true,
+                        "Origins": [
+                            {
+                                "DomainName": {
+                                    "Fn::GetAtt": [
+                                        "SrujanaOnlineWebsiteWebsiteBucket3B2F50F8",
+                                        "RegionalDomainName"
+                                    ]
+                                },
+                                "Id": "SrujanaOnlineFrontendStackV2SrujanaOnlineWebsiteDistributionOrigin1A51DB61B",
+                                "S3OriginConfig": {
+                                    "OriginAccessIdentity": {
+                                        "Fn::Join": [
+                                            "",
+                                            [
+                                                "origin-access-identity/cloudfront/",
+                                                {
+                                                    "Ref": "SrujanaOnlineWebsiteOAI9F0DF9F5"
+                                                }
+                                            ]
+                                        ]
+                                    }
+                                }
+                            }
+                        ],
+                        "PriceClass": "PriceClass_100"
+                    },
+                    "Tags": [
+                        {
+                            "Key": "Component",
+                            "Value": "StaticWebsite"
+                        },
+                        {
+                            "Key": "Environment",
+                            "Value": "prod"
+                        },
+                        {
+                            "Key": "ManagedBy",
+                            "Value": "CDK"
+                        },
+                        {
+                            "Key": "Project",
+                            "Value": "SrujanaOnline"
+                        }
+                    ]
+                },
+                "Metadata": {
+                    "aws:cdk:path": "SrujanaOnlineFrontendStackV2/SrujanaOnlineWebsite/Distribution/Resource"
+                }
+            },
+            "SrujanaOnlineWebsiteInvalidationResource7E3D3A7E": {
+                "Type": "Custom::AWS",
+                "Properties": {
+                    "ServiceToken": {
+                        "Fn::GetAtt": [
+                            "AWS679f53fac002430cb0da5b7982bd22872D164C4C",
+                            "Arn"
+                        ]
+                    },
+                    "Create": {
+                        "Fn::Join": [
+                            "",
+                            [
+                                "{\"service\":\"CloudFront\",\"action\":\"createInvalidation\",\"parameters\":{\"DistributionId\":\"",
+                                {
+                                    "Ref": "SrujanaOnlineWebsiteDistributionE107F69A"
+                                },
+                                "\",\"InvalidationBatch\":{\"Paths\":{\"Quantity\":1,\"Items\":[\"/*\"]},\"CallerReference\":\"initial-invalidation-1761365470666\"}},\"physicalResourceId\":{\"id\":\"invalidation-",
+                                {
+                                    "Ref": "SrujanaOnlineWebsiteDistributionE107F69A"
+                                },
+                                "\"}}"
+                            ]
+                        ]
+                    },
+                    "InstallLatestAwsSdk": false
+                },
+                "DependsOn": [
+                    "SrujanaOnlineWebsiteDistributionE107F69A",
+                    "SrujanaOnlineWebsiteInvalidationResourceCustomResourcePolicyF69CF92A"
+                ],
+                "UpdateReplacePolicy": "Delete",
+                "DeletionPolicy": "Delete",
+                "Metadata": {
+                    "aws:cdk:path": "SrujanaOnlineFrontendStackV2/SrujanaOnlineWebsite/InvalidationResource/Resource/Default"
+                }
+            },
+            "SrujanaOnlineWebsiteInvalidationResourceCustomResourcePolicyF69CF92A": {
+                "Type": "AWS::IAM::Policy",
+                "Properties": {
+                    "PolicyDocument": {
+                        "Statement": [
+                            {
+                                "Action": "cloudfront:CreateInvalidation",
+                                "Effect": "Allow",
+                                "Resource": {
+                                    "Fn::Join": [
+                                        "",
+                                        [
+                                            "arn:aws:cloudfront::240191057233:distribution/",
+                                            {
+                                                "Ref": "SrujanaOnlineWebsiteDistributionE107F69A"
+                                            }
+                                        ]
+                                    ]
+                                }
+                            }
+                        ],
+                        "Version": "2012-10-17"
+                    },
+                    "PolicyName": "SrujanaOnlineWebsiteInvalidationResourceCustomResourcePolicyF69CF92A",
+                    "Roles": [
+                        {
+                            "Ref": "AWS679f53fac002430cb0da5b7982bd2287ServiceRoleC1EA0FF2"
+                        }
+                    ]
+                },
+                "DependsOn": [
+                    "SrujanaOnlineWebsiteDistributionE107F69A"
+                ],
+                "Metadata": {
+                    "aws:cdk:path": "SrujanaOnlineFrontendStackV2/SrujanaOnlineWebsite/InvalidationResource/CustomResourcePolicy/Resource"
+                }
+            },
+            "AWS679f53fac002430cb0da5b7982bd2287ServiceRoleC1EA0FF2": {
+                "Type": "AWS::IAM::Role",
+                "Properties": {
+                    "AssumeRolePolicyDocument": {
+                        "Statement": [
+                            {
+                                "Action": "sts:AssumeRole",
+                                "Effect": "Allow",
+                                "Principal": {
+                                    "Service": "lambda.amazonaws.com"
+                                }
+                            }
+                        ],
+                        "Version": "2012-10-17"
+                    },
+                    "ManagedPolicyArns": [
+                        {
+                            "Fn::Join": [
+                                "",
+                                [
+                                    "arn:",
+                                    {
+                                        "Ref": "AWS::Partition"
+                                    },
+                                    ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+                                ]
+                            ]
+                        }
+                    ],
+                    "Tags": [
+                        {
+                            "Key": "Environment",
+                            "Value": "prod"
+                        },
+                        {
+                            "Key": "ManagedBy",
+                            "Value": "CDK"
+                        },
+                        {
+                            "Key": "Project",
+                            "Value": "SrujanaOnline"
+                        }
+                    ]
+                },
+                "Metadata": {
+                    "aws:cdk:path": "SrujanaOnlineFrontendStackV2/AWS679f53fac002430cb0da5b7982bd2287/ServiceRole/Resource"
+                }
+            },
+            "AWS679f53fac002430cb0da5b7982bd22872D164C4C": {
+                "Type": "AWS::Lambda::Function",
+                "Properties": {
+                    "Code": {
+                        "S3Bucket": "cdk-hnb659fds-assets-240191057233-ap-south-1",
+                        "S3Key": "34a66902956b031404ef497526f619b900363fe7fd65ff02b1de4c30fe10c034.zip"
+                    },
+                    "Handler": "index.handler",
+                    "Role": {
+                        "Fn::GetAtt": [
+                            "AWS679f53fac002430cb0da5b7982bd2287ServiceRoleC1EA0FF2",
+                            "Arn"
+                        ]
+                    },
+                    "Runtime": "nodejs22.x",
+                    "Tags": [
+                        {
+                            "Key": "Environment",
+                            "Value": "prod"
+                        },
+                        {
+                            "Key": "ManagedBy",
+                            "Value": "CDK"
+                        },
+                        {
+                            "Key": "Project",
+                            "Value": "SrujanaOnline"
+                        }
+                    ],
+                    "Timeout": 120
+                },
+                "DependsOn": [
+                    "AWS679f53fac002430cb0da5b7982bd2287ServiceRoleC1EA0FF2"
+                ],
+                "Metadata": {
+                    "aws:cdk:path": "SrujanaOnlineFrontendStackV2/AWS679f53fac002430cb0da5b7982bd2287/Resource",
+                    "aws:asset:path": "asset.34a66902956b031404ef497526f619b900363fe7fd65ff02b1de4c30fe10c034",
+                    "aws:asset:is-bundled": false,
+                    "aws:asset:property": "Code"
+                }
+            },
+            "AWS679f53fac002430cb0da5b7982bd2287LogGroup449FB7C2": {
+                "Type": "AWS::Logs::LogGroup",
+                "Properties": {
+                    "LogGroupName": {
+                        "Fn::Join": [
+                            "",
+                            [
+                                "/aws/lambda/",
+                                {
+                                    "Ref": "AWS679f53fac002430cb0da5b7982bd22872D164C4C"
+                                }
+                            ]
+                        ]
+                    },
+                    "RetentionInDays": 731,
+                    "Tags": [
+                        {
+                            "Key": "Environment",
+                            "Value": "prod"
+                        },
+                        {
+                            "Key": "ManagedBy",
+                            "Value": "CDK"
+                        },
+                        {
+                            "Key": "Project",
+                            "Value": "SrujanaOnline"
+                        }
+                    ]
+                },
+                "UpdateReplacePolicy": "Retain",
+                "DeletionPolicy": "Retain",
+                "Metadata": {
+                    "aws:cdk:path": "SrujanaOnlineFrontendStackV2/AWS679f53fac002430cb0da5b7982bd2287/LogGroup/Resource"
+                }
+            },
+            "CDKMetadata": {
+                "Type": "AWS::CDK::Metadata",
+                "Properties": {
+                    "Analytics": "v2:deflate64:H4sIAAAAAAAA/81VTW/bOBD9LeUxoLWOg92Db4qTpgHSxrCzezEMgyLHMhOKFMihXa+g/16QomSl294WRU8U3wxn3nxqls2u/8ymH9jJTbh4myhZZM0aGX+j7OR2jbvJmlvP3wA3DSnixxdWAZmTK0LJCQonER61gK93hvsKNL4X3Vtr7Hei2hdK8hUwkXMOzpH5nikHlBTK8LdllPaS+AA0t+capdFkTtY3u8/5l/zh/o5QYqEyR6aWRkl+JnNiAZnUhBLm0dyBAoTn4hU4XpwcwTppNIgB4cY6Mt80hCllTiA+Ax6MCBB5uH8hlHy6z4Oz5d/hsnxev5At7ZWfrSyl7pkm8BMwAbYHK/Y1L7uUtduWNoQJsTDWrbyCX+WXRuSKbNstXex1V1LaHV32hvomohe1Tp6Ub5mDzbalXBkv9tZozJqOS1eyRwEaJZ43TWdiEfQ+Br0fadE76dDKwofibhoiYM+8wls4sKM0lswbYuKzFNJRwgns0ho03IzLLqQFjhM0kwNi7S4pGZIa33PGD//BTFXb2GxoPSSdwfRV7DJXG+0gpXcka2kopgzsmepZ94ZTMCtjsGvCvp3DTKySza7zAuk1MvTue5c/EyxZCUuGhwQjqkTo/zS2paS2ksNCsTiMy+Gyu55O42SyQoVR6lIXPP/TzReZx9usS/Bo+oWpmNRhiQwFAItyLzlDGAY+mH2sj3/1ljvkyZSl1OUwuZXUsvJV3w8X1y9P6+N1NtvNprPr1MvjTmupYlUhWNaspS4VoNEfveapCb2XIhHp1Jbe1sb15CqojD2v5b89gLIC4/v4rFG9QJnywRpfp+s+uRgt0GPNL19rX2jAS1uKXuvAtFBgewdeB49DuZkIDc0EQxZWxxWhIWXbH4vSChhF+1uFEyvVk2upZFXWDOvJIUMIneTGsa9HaFg6EUZk/PBiVpH8Jgb9Ezh6TBsu4GEdO+crELfnsH5qKzWXNVM558YPXdzphAc5Tz+muA0qplkJIhqUabjH2Dm3evwniIwetZJ6WDkjXsF+S93NjjkH6LI8HFSZ0mXNU6rGphkKM1Sie91rtC3l3qGpdhac8ZaDy/KTW0RslSD6/hpJRAq9/L0kMlkjC+MY1J491h5bqo2A7NX9cZzNstk0m354dVJOUo2zVXd+AwGRTyp1CAAA"
+                },
+                "Metadata": {
+                    "aws:cdk:path": "SrujanaOnlineFrontendStackV2/CDKMetadata/Default"
+                }
+            }
+        },
+        "Outputs": {
+            "WebsiteUrl": {
+                "Description": "CloudFront Distribution URL",
+                "Value": {
+                    "Fn::Join": [
+                        "",
+                        [
+                            "https://",
+                            {
+                                "Fn::GetAtt": [
+                                    "SrujanaOnlineWebsiteDistributionE107F69A",
+                                    "DomainName"
+                                ]
+                            }
+                        ]
+                    ]
+                },
+                "Export": {
+                    "Name": "SrujanaOnlineFrontendStackV2-WebsiteUrl"
+                }
+            },
+            "DistributionId": {
+                "Description": "CloudFront Distribution ID for cache invalidation",
+                "Value": {
+                    "Ref": "SrujanaOnlineWebsiteDistributionE107F69A"
+                },
+                "Export": {
+                    "Name": "SrujanaOnlineFrontendStackV2-DistributionId"
+                }
+            },
+            "ApiUrl": {
+                "Description": "Backend API URL for frontend configuration",
+                "Value": {
+                    "Fn::Join": [
+                        "",
+                        [
+                            "https://",
+                            {
+                                "Fn::ImportValue": "SrujanaOnlineBackendStackV2:ExportsOutputRefSrujanaOnlineApi871F88B93C7A698E"
+                            },
+                            ".execute-api.ap-south-1.",
+                            {
+                                "Ref": "AWS::URLSuffix"
+                            },
+                            "/",
+                            {
+                                "Fn::ImportValue": "SrujanaOnlineBackendStackV2:ExportsOutputRefSrujanaOnlineApiDeploymentStageprodA3286BD26252D255"
+                            },
+                            "/"
+                        ]
+                    ]
+                },
+                "Export": {
+                    "Name": "SrujanaOnlineFrontendStackV2-ApiUrl"
+                }
+            },
+            "S3BucketName": {
+                "Description": "S3 Bucket for frontend hosting",
+                "Value": "srujana-frontend-prod-240191057233",
+                "Export": {
+                    "Name": "SrujanaOnlineFrontendStackV2-S3BucketName"
+                }
+            },
+            "CustomDomainUrl": {
+                "Description": "Custom domain URL (if configured)",
+                "Value": "Not configured",
+                "Export": {
+                    "Name": "SrujanaOnlineFrontendStackV2-CustomDomainUrl"
+                }
+            }
+        },
+        "Parameters": {
+            "BootstrapVersion": {
+                "Type": "AWS::SSM::Parameter::Value<String>",
+                "Default": "/cdk-bootstrap/hnb659fds/version",
+                "Description": "Version of the CDK Bootstrap resources in this environment, automatically retrieved from SSM Parameter Store. [cdk:skip]"
+            }
+        },
+        "Rules": {
+            "CheckBootstrapVersion": {
+                "Assertions": [
+                    {
+                        "Assert": {
+                            "Fn::Not": [
+                                {
+                                    "Fn::Contains": [
+                                        [
+                                            "1",
+                                            "2",
+                                            "3",
+                                            "4",
+                                            "5"
+                                        ],
+                                        {
+                                            "Ref": "BootstrapVersion"
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        "AssertDescription": "CDK bootstrap stack version 6 required. Please run 'cdk bootstrap' with a recent version of the CDK CLI."
+                    }
+                ]
+            }
+        }
+    },
+    "StagesAvailable": [
+        "Original",
+        "Processed"
+    ]
+}

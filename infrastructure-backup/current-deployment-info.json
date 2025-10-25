@@ -1,0 +1,27 @@
+{
+  "backup_metadata": {
+    "created_at": "$(date -u +%Y-%m-%dT%H:%M:%SZ)",
+    "purpose": "Pre-Amplify migration backup",
+    "aws_account": "$(aws sts get-caller-identity --query Account --output text 2>/dev/null || echo 'unknown')",
+    "aws_region": "ap-south-1"
+  },
+  "current_stacks": {
+    "backend": {
+      "name": "SrujanaOnlineBackendStackV2",
+      "status": "$(aws cloudformation describe-stacks --stack-name SrujanaOnlineBackendStackV2 --region ap-south-1 --query 'Stacks[0].StackStatus' --output text 2>/dev/null || echo 'NOT_FOUND')"
+    },
+    "frontend": {
+      "name": "SrujanaOnlineFrontendStackV2", 
+      "status": "$(aws cloudformation describe-stacks --stack-name SrujanaOnlineFrontendStackV2 --region ap-south-1 --query 'Stacks[0].StackStatus' --output text 2>/dev/null || echo 'NOT_FOUND')"
+    }
+  },
+  "infrastructure_type": "S3 + CloudFront via CDK StaticWebsite construct",
+  "migration_target": "AWS Amplify Hosting",
+  "backup_completeness": {
+    "cloudformation_templates": true,
+    "cdk_source_code": true,
+    "environment_configuration": true,
+    "deployment_scripts": true,
+    "custom_domain_config": true
+  }
+}

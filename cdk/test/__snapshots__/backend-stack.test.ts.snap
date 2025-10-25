@@ -1,0 +1,1202 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`BackendStack CloudFormation template matches snapshot 1`] = `
+{
+  "Outputs": {
+    "ApiUrl": {
+      "Description": "API Gateway URL",
+      "Export": {
+        "Name": "TestBackendStack-ApiUrl",
+      },
+      "Value": {
+        "Fn::Join": [
+          "",
+          [
+            "https://",
+            {
+              "Ref": "SrujanaOnlineApi871F88B9",
+            },
+            ".execute-api.",
+            {
+              "Ref": "AWS::Region",
+            },
+            ".",
+            {
+              "Ref": "AWS::URLSuffix",
+            },
+            "/",
+            {
+              "Ref": "SrujanaOnlineApiDeploymentStageprodA3286BD2",
+            },
+            "/",
+          ],
+        ],
+      },
+    },
+    "LambdaFunctionName": {
+      "Description": "Lambda function name",
+      "Export": {
+        "Name": "TestBackendStack-LambdaFunctionName",
+      },
+      "Value": {
+        "Ref": "SrujanaOnlineApiApiFunction23805B15",
+      },
+    },
+    "LyricsBucketName": {
+      "Description": "S3 Bucket for lyrics storage",
+      "Export": {
+        "Name": "TestBackendStack-LyricsBucketName",
+      },
+      "Value": {
+        "Ref": "LyricsStorageBucket2CE70AFD",
+      },
+    },
+    "SrujanaOnlineApiEndpoint66D8DDE1": {
+      "Value": {
+        "Fn::Join": [
+          "",
+          [
+            "https://",
+            {
+              "Ref": "SrujanaOnlineApi871F88B9",
+            },
+            ".execute-api.",
+            {
+              "Ref": "AWS::Region",
+            },
+            ".",
+            {
+              "Ref": "AWS::URLSuffix",
+            },
+            "/",
+            {
+              "Ref": "SrujanaOnlineApiDeploymentStageprodA3286BD2",
+            },
+            "/",
+          ],
+        ],
+      },
+    },
+  },
+  "Parameters": {
+    "BootstrapVersion": {
+      "Default": "/cdk-bootstrap/hnb659fds/version",
+      "Description": "Version of the CDK Bootstrap resources in this environment, automatically retrieved from SSM Parameter Store. [cdk:skip]",
+      "Type": "AWS::SSM::Parameter::Value<String>",
+    },
+  },
+  "Resources": {
+    "ApiGateway4xxAlarm7286C098": {
+      "Properties": {
+        "AlarmDescription": "API Gateway 4xx error rate is too high",
+        "AlarmName": "SrujanaOnline-API-4xx-TestBackendStack",
+        "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+        "Dimensions": [
+          {
+            "Name": "ApiName",
+            "Value": "srujana-online-api-dev-api",
+          },
+        ],
+        "EvaluationPeriods": 2,
+        "MetricName": "4XXError",
+        "Namespace": "AWS/ApiGateway",
+        "Period": 300,
+        "Statistic": "Sum",
+        "Threshold": 20,
+        "TreatMissingData": "notBreaching",
+      },
+      "Type": "AWS::CloudWatch::Alarm",
+    },
+    "ApiGateway5xxAlarm4F808175": {
+      "Properties": {
+        "AlarmDescription": "API Gateway 5xx error rate is too high",
+        "AlarmName": "SrujanaOnline-API-5xx-TestBackendStack",
+        "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+        "Dimensions": [
+          {
+            "Name": "ApiName",
+            "Value": "srujana-online-api-dev-api",
+          },
+        ],
+        "EvaluationPeriods": 2,
+        "MetricName": "5XXError",
+        "Namespace": "AWS/ApiGateway",
+        "Period": 300,
+        "Statistic": "Sum",
+        "Threshold": 5,
+        "TreatMissingData": "notBreaching",
+      },
+      "Type": "AWS::CloudWatch::Alarm",
+    },
+    "BackendMonitoringDashboardEEC72A76": {
+      "Properties": {
+        "DashboardBody": {
+          "Fn::Join": [
+            "",
+            [
+              "{"start":"-PT1H","widgets":[{"type":"metric","width":6,"height":6,"x":0,"y":0,"properties":{"view":"timeSeries","title":"Lambda Function Metrics","region":"",
+              {
+                "Ref": "AWS::Region",
+              },
+              "","metrics":[["AWS/Lambda","Invocations","FunctionName","",
+              {
+                "Ref": "SrujanaOnlineApiApiFunction23805B15",
+              },
+              "",{"stat":"Sum"}],["AWS/Lambda","Errors","FunctionName","",
+              {
+                "Ref": "SrujanaOnlineApiApiFunction23805B15",
+              },
+              "",{"stat":"Sum"}],["AWS/Lambda","Duration","FunctionName","",
+              {
+                "Ref": "SrujanaOnlineApiApiFunction23805B15",
+              },
+              ""],["AWS/Lambda","Throttles","FunctionName","",
+              {
+                "Ref": "SrujanaOnlineApiApiFunction23805B15",
+              },
+              "",{"stat":"Sum","yAxis":"right"}]],"yAxis":{}}},{"type":"metric","width":6,"height":6,"x":6,"y":0,"properties":{"view":"timeSeries","title":"API Gateway Metrics","region":"",
+              {
+                "Ref": "AWS::Region",
+              },
+              "","metrics":[["AWS/ApiGateway","Count","ApiName","srujana-online-api-dev-api",{"stat":"SampleCount"}],["AWS/ApiGateway","4XXError","ApiName","srujana-online-api-dev-api",{"stat":"Sum"}],["AWS/ApiGateway","5XXError","ApiName","srujana-online-api-dev-api",{"stat":"Sum"}],["AWS/ApiGateway","Latency","ApiName","srujana-online-api-dev-api",{"yAxis":"right"}],["AWS/ApiGateway","IntegrationLatency","ApiName","srujana-online-api-dev-api",{"yAxis":"right"}]],"yAxis":{}}}]}",
+            ],
+          ],
+        },
+        "DashboardName": "SrujanaOnline-Backend-TestBackendStack",
+      },
+      "Type": "AWS::CloudWatch::Dashboard",
+    },
+    "LambdaDurationAlarmA8007F1F": {
+      "Properties": {
+        "AlarmDescription": "Lambda function duration is too high",
+        "AlarmName": "SrujanaOnline-Lambda-Duration-TestBackendStack",
+        "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+        "Dimensions": [
+          {
+            "Name": "FunctionName",
+            "Value": {
+              "Ref": "SrujanaOnlineApiApiFunction23805B15",
+            },
+          },
+        ],
+        "EvaluationPeriods": 3,
+        "MetricName": "Duration",
+        "Namespace": "AWS/Lambda",
+        "Period": 300,
+        "Statistic": "Average",
+        "Threshold": 25000,
+        "TreatMissingData": "notBreaching",
+      },
+      "Type": "AWS::CloudWatch::Alarm",
+    },
+    "LambdaErrorAlarm646BFA4C": {
+      "Properties": {
+        "AlarmDescription": "Lambda function error rate is too high",
+        "AlarmName": "SrujanaOnline-Lambda-Errors-TestBackendStack",
+        "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+        "Dimensions": [
+          {
+            "Name": "FunctionName",
+            "Value": {
+              "Ref": "SrujanaOnlineApiApiFunction23805B15",
+            },
+          },
+        ],
+        "EvaluationPeriods": 2,
+        "MetricName": "Errors",
+        "Namespace": "AWS/Lambda",
+        "Period": 300,
+        "Statistic": "Sum",
+        "Threshold": 5,
+        "TreatMissingData": "notBreaching",
+      },
+      "Type": "AWS::CloudWatch::Alarm",
+    },
+    "LyricsStorageBucket2CE70AFD": {
+      "DeletionPolicy": "Delete",
+      "Properties": {
+        "BucketEncryption": {
+          "ServerSideEncryptionConfiguration": [
+            {
+              "ServerSideEncryptionByDefault": {
+                "SSEAlgorithm": "AES256",
+              },
+            },
+          ],
+        },
+        "BucketName": {
+          "Fn::Join": [
+            "",
+            [
+              "srujana-online-lyrics-dev-",
+              {
+                "Ref": "AWS::AccountId",
+              },
+            ],
+          ],
+        },
+        "CorsConfiguration": {
+          "CorsRules": [
+            {
+              "AllowedHeaders": [
+                "*",
+              ],
+              "AllowedMethods": [
+                "GET",
+                "PUT",
+                "POST",
+              ],
+              "AllowedOrigins": [
+                "*",
+              ],
+              "MaxAge": 3000,
+            },
+          ],
+        },
+        "LifecycleConfiguration": {
+          "Rules": [
+            {
+              "AbortIncompleteMultipartUpload": {
+                "DaysAfterInitiation": 7,
+              },
+              "Id": "DeleteIncompleteMultipartUploads",
+              "Status": "Enabled",
+            },
+            {
+              "Id": "TransitionToIA",
+              "Status": "Enabled",
+              "Transitions": [
+                {
+                  "StorageClass": "STANDARD_IA",
+                  "TransitionInDays": 30,
+                },
+              ],
+            },
+          ],
+        },
+        "PublicAccessBlockConfiguration": {
+          "BlockPublicAcls": true,
+          "BlockPublicPolicy": true,
+          "IgnorePublicAcls": true,
+          "RestrictPublicBuckets": true,
+        },
+        "VersioningConfiguration": {
+          "Status": "Enabled",
+        },
+      },
+      "Type": "AWS::S3::Bucket",
+      "UpdateReplacePolicy": "Delete",
+    },
+    "SrujanaOnlineApi4xxResponse7714D54D": {
+      "Properties": {
+        "ResponseParameters": {
+          "gatewayresponse.header.Access-Control-Allow-Headers": "'*'",
+          "gatewayresponse.header.Access-Control-Allow-Origin": "'*'",
+        },
+        "ResponseTemplates": {
+          "application/json": "{"message":"$context.error.messageString","requestId":"$context.requestId"}",
+        },
+        "ResponseType": "DEFAULT_4XX",
+        "RestApiId": {
+          "Ref": "SrujanaOnlineApi871F88B9",
+        },
+      },
+      "Type": "AWS::ApiGateway::GatewayResponse",
+    },
+    "SrujanaOnlineApi5xxResponse908FBEA8": {
+      "Properties": {
+        "ResponseParameters": {
+          "gatewayresponse.header.Access-Control-Allow-Headers": "'*'",
+          "gatewayresponse.header.Access-Control-Allow-Origin": "'*'",
+        },
+        "ResponseTemplates": {
+          "application/json": "{"message":"Internal Server Error","requestId":"$context.requestId"}",
+        },
+        "ResponseType": "DEFAULT_5XX",
+        "RestApiId": {
+          "Ref": "SrujanaOnlineApi871F88B9",
+        },
+      },
+      "Type": "AWS::ApiGateway::GatewayResponse",
+    },
+    "SrujanaOnlineApi871F88B9": {
+      "Properties": {
+        "Description": "SrujanaOnline Backend API",
+        "Name": "srujana-online-api-dev-api",
+        "Policy": {
+          "Statement": [
+            {
+              "Action": "execute-api:Invoke",
+              "Effect": "Allow",
+              "Principal": {
+                "AWS": "*",
+              },
+              "Resource": "*",
+            },
+          ],
+          "Version": "2012-10-17",
+        },
+        "Tags": [
+          {
+            "Key": "Component",
+            "Value": "LambdaApi",
+          },
+          {
+            "Key": "Environment",
+            "Value": "dev",
+          },
+        ],
+      },
+      "Type": "AWS::ApiGateway::RestApi",
+    },
+    "SrujanaOnlineApiANY7C75748C": {
+      "Properties": {
+        "AuthorizationType": "NONE",
+        "HttpMethod": "ANY",
+        "Integration": {
+          "Type": "MOCK",
+        },
+        "ResourceId": {
+          "Fn::GetAtt": [
+            "SrujanaOnlineApi871F88B9",
+            "RootResourceId",
+          ],
+        },
+        "RestApiId": {
+          "Ref": "SrujanaOnlineApi871F88B9",
+        },
+      },
+      "Type": "AWS::ApiGateway::Method",
+    },
+    "SrujanaOnlineApiAccountEACE353D": {
+      "DeletionPolicy": "Retain",
+      "DependsOn": [
+        "SrujanaOnlineApi871F88B9",
+      ],
+      "Properties": {
+        "CloudWatchRoleArn": {
+          "Fn::GetAtt": [
+            "SrujanaOnlineApiCloudWatchRole5F3581CD",
+            "Arn",
+          ],
+        },
+      },
+      "Type": "AWS::ApiGateway::Account",
+      "UpdateReplacePolicy": "Retain",
+    },
+    "SrujanaOnlineApiApiFunction23805B15": {
+      "DependsOn": [
+        "SrujanaOnlineApiLambdaExecutionRoleDefaultPolicyE09C7FE5",
+        "SrujanaOnlineApiLambdaExecutionRole297521D1",
+      ],
+      "Properties": {
+        "Architectures": [
+          "arm64",
+        ],
+        "Code": {
+          "S3Bucket": {
+            "Fn::Sub": "cdk-hnb659fds-assets-\${AWS::AccountId}-\${AWS::Region}",
+          },
+          "S3Key": "293638eea41d9d3b820240e1ce0b2cbec1a8f7806e9bd711ea1a39e06f10237e.zip",
+        },
+        "DeadLetterConfig": {
+          "TargetArn": {
+            "Fn::GetAtt": [
+              "SrujanaOnlineApiLambdaDLQE4D23AF8",
+              "Arn",
+            ],
+          },
+        },
+        "Description": "SrujanaOnline Backend API Lambda Function",
+        "Environment": {
+          "Variables": {
+            "AWS_NODEJS_CONNECTION_REUSE_ENABLED": "1",
+            "JWT_SECRET": "test-secret-that-is-long-enough-for-validation",
+            "LOG_LEVEL": "debug",
+            "LYRICS_BUCKET_NAME": {
+              "Ref": "LyricsStorageBucket2CE70AFD",
+            },
+            "MONGODB_URI": "mongodb://test",
+            "NODE_ENV": "dev",
+            "REGION": "ap-south-1",
+          },
+        },
+        "FunctionName": "srujana-online-api-dev",
+        "Handler": "lambda.handler",
+        "LoggingConfig": {
+          "LogGroup": {
+            "Ref": "SrujanaOnlineApiLambdaLogGroup35D21EDC",
+          },
+        },
+        "MemorySize": 512,
+        "ReservedConcurrentExecutions": 100,
+        "Role": {
+          "Fn::GetAtt": [
+            "SrujanaOnlineApiLambdaExecutionRole297521D1",
+            "Arn",
+          ],
+        },
+        "Runtime": "nodejs18.x",
+        "Tags": [
+          {
+            "Key": "Component",
+            "Value": "LambdaApi",
+          },
+          {
+            "Key": "Environment",
+            "Value": "dev",
+          },
+        ],
+        "Timeout": 30,
+      },
+      "Type": "AWS::Lambda::Function",
+    },
+    "SrujanaOnlineApiApiFunctionApiGatewayInvoke30B80BB0": {
+      "Properties": {
+        "Action": "lambda:InvokeFunction",
+        "FunctionName": {
+          "Fn::GetAtt": [
+            "SrujanaOnlineApiApiFunction23805B15",
+            "Arn",
+          ],
+        },
+        "Principal": "apigateway.amazonaws.com",
+        "SourceArn": {
+          "Fn::Join": [
+            "",
+            [
+              "arn:",
+              {
+                "Ref": "AWS::Partition",
+              },
+              ":execute-api:",
+              {
+                "Ref": "AWS::Region",
+              },
+              ":",
+              {
+                "Ref": "AWS::AccountId",
+              },
+              ":",
+              {
+                "Ref": "SrujanaOnlineApi871F88B9",
+              },
+              "/*/*/*",
+            ],
+          ],
+        },
+      },
+      "Type": "AWS::Lambda::Permission",
+    },
+    "SrujanaOnlineApiApiFunctionEventInvokeConfigBF96442C": {
+      "Properties": {
+        "FunctionName": {
+          "Ref": "SrujanaOnlineApiApiFunction23805B15",
+        },
+        "MaximumRetryAttempts": 2,
+        "Qualifier": "$LATEST",
+      },
+      "Type": "AWS::Lambda::EventInvokeConfig",
+    },
+    "SrujanaOnlineApiCloudWatchRole5F3581CD": {
+      "DeletionPolicy": "Retain",
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Statement": [
+            {
+              "Action": "sts:AssumeRole",
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "apigateway.amazonaws.com",
+              },
+            },
+          ],
+          "Version": "2012-10-17",
+        },
+        "ManagedPolicyArns": [
+          {
+            "Fn::Join": [
+              "",
+              [
+                "arn:",
+                {
+                  "Ref": "AWS::Partition",
+                },
+                ":iam::aws:policy/service-role/AmazonAPIGatewayPushToCloudWatchLogs",
+              ],
+            ],
+          },
+        ],
+        "Tags": [
+          {
+            "Key": "Component",
+            "Value": "LambdaApi",
+          },
+          {
+            "Key": "Environment",
+            "Value": "dev",
+          },
+        ],
+      },
+      "Type": "AWS::IAM::Role",
+      "UpdateReplacePolicy": "Retain",
+    },
+    "SrujanaOnlineApiDeployment0A93E00177e8e8c0938a53705b9ebfe334f2e103": {
+      "DependsOn": [
+        "SrujanaOnlineApi4xxResponse7714D54D",
+        "SrujanaOnlineApi5xxResponse908FBEA8",
+        "SrujanaOnlineApiproxyANY04C003A6",
+        "SrujanaOnlineApiproxyOPTIONSDA84CCEB",
+        "SrujanaOnlineApiproxy6DB1E1D4",
+        "SrujanaOnlineApiANY7C75748C",
+        "SrujanaOnlineApihealthGETB622C07D",
+        "SrujanaOnlineApihealthOPTIONSE67CFB42",
+        "SrujanaOnlineApihealthD1206C59",
+        "SrujanaOnlineApiOPTIONSA16909A2",
+      ],
+      "Metadata": {
+        "aws:cdk:do-not-refactor": true,
+      },
+      "Properties": {
+        "Description": "SrujanaOnline Backend API",
+        "RestApiId": {
+          "Ref": "SrujanaOnlineApi871F88B9",
+        },
+      },
+      "Type": "AWS::ApiGateway::Deployment",
+    },
+    "SrujanaOnlineApiDeploymentStageprodA3286BD2": {
+      "DependsOn": [
+        "SrujanaOnlineApiAccountEACE353D",
+      ],
+      "Properties": {
+        "DeploymentId": {
+          "Ref": "SrujanaOnlineApiDeployment0A93E00177e8e8c0938a53705b9ebfe334f2e103",
+        },
+        "MethodSettings": [
+          {
+            "DataTraceEnabled": true,
+            "HttpMethod": "*",
+            "LoggingLevel": "INFO",
+            "MetricsEnabled": true,
+            "ResourcePath": "/*",
+            "ThrottlingBurstLimit": 2000,
+            "ThrottlingRateLimit": 1000,
+          },
+        ],
+        "RestApiId": {
+          "Ref": "SrujanaOnlineApi871F88B9",
+        },
+        "StageName": "prod",
+        "Tags": [
+          {
+            "Key": "Component",
+            "Value": "LambdaApi",
+          },
+          {
+            "Key": "Environment",
+            "Value": "dev",
+          },
+        ],
+        "TracingEnabled": false,
+      },
+      "Type": "AWS::ApiGateway::Stage",
+    },
+    "SrujanaOnlineApiLambdaDLQE4D23AF8": {
+      "DeletionPolicy": "Delete",
+      "Properties": {
+        "MessageRetentionPeriod": 1209600,
+        "QueueName": "srujana-online-api-dev-dlq",
+        "SqsManagedSseEnabled": true,
+        "Tags": [
+          {
+            "Key": "Component",
+            "Value": "LambdaApi",
+          },
+          {
+            "Key": "Environment",
+            "Value": "dev",
+          },
+        ],
+      },
+      "Type": "AWS::SQS::Queue",
+      "UpdateReplacePolicy": "Delete",
+    },
+    "SrujanaOnlineApiLambdaExecutionRole297521D1": {
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Statement": [
+            {
+              "Action": "sts:AssumeRole",
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "lambda.amazonaws.com",
+              },
+            },
+          ],
+          "Version": "2012-10-17",
+        },
+        "ManagedPolicyArns": [
+          {
+            "Fn::Join": [
+              "",
+              [
+                "arn:",
+                {
+                  "Ref": "AWS::Partition",
+                },
+                ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole",
+              ],
+            ],
+          },
+        ],
+        "Policies": [
+          {
+            "PolicyDocument": {
+              "Statement": [
+                {
+                  "Action": [
+                    "s3:GetObject",
+                    "s3:PutObject",
+                    "s3:DeleteObject",
+                    "s3:ListBucket",
+                    "s3:GetObjectVersion",
+                    "s3:PutObjectAcl",
+                  ],
+                  "Effect": "Allow",
+                  "Resource": [
+                    {
+                      "Fn::GetAtt": [
+                        "LyricsStorageBucket2CE70AFD",
+                        "Arn",
+                      ],
+                    },
+                    {
+                      "Fn::Join": [
+                        "",
+                        [
+                          {
+                            "Fn::GetAtt": [
+                              "LyricsStorageBucket2CE70AFD",
+                              "Arn",
+                            ],
+                          },
+                          "/*",
+                        ],
+                      ],
+                    },
+                  ],
+                },
+              ],
+              "Version": "2012-10-17",
+            },
+            "PolicyName": "S3Access",
+          },
+          {
+            "PolicyDocument": {
+              "Statement": [
+                {
+                  "Action": [
+                    "cloudwatch:PutMetricData",
+                    "logs:CreateLogGroup",
+                    "logs:CreateLogStream",
+                    "logs:PutLogEvents",
+                  ],
+                  "Effect": "Allow",
+                  "Resource": "*",
+                },
+              ],
+              "Version": "2012-10-17",
+            },
+            "PolicyName": "CloudWatchAccess",
+          },
+        ],
+        "Tags": [
+          {
+            "Key": "Component",
+            "Value": "LambdaApi",
+          },
+          {
+            "Key": "Environment",
+            "Value": "dev",
+          },
+        ],
+      },
+      "Type": "AWS::IAM::Role",
+    },
+    "SrujanaOnlineApiLambdaExecutionRoleDefaultPolicyE09C7FE5": {
+      "Properties": {
+        "PolicyDocument": {
+          "Statement": [
+            {
+              "Action": "sqs:SendMessage",
+              "Effect": "Allow",
+              "Resource": {
+                "Fn::GetAtt": [
+                  "SrujanaOnlineApiLambdaDLQE4D23AF8",
+                  "Arn",
+                ],
+              },
+            },
+          ],
+          "Version": "2012-10-17",
+        },
+        "PolicyName": "SrujanaOnlineApiLambdaExecutionRoleDefaultPolicyE09C7FE5",
+        "Roles": [
+          {
+            "Ref": "SrujanaOnlineApiLambdaExecutionRole297521D1",
+          },
+        ],
+      },
+      "Type": "AWS::IAM::Policy",
+    },
+    "SrujanaOnlineApiLambdaLogGroup35D21EDC": {
+      "DeletionPolicy": "Delete",
+      "Properties": {
+        "LogGroupName": "/aws/lambda/srujana-online-api-dev",
+        "RetentionInDays": 30,
+        "Tags": [
+          {
+            "Key": "Component",
+            "Value": "LambdaApi",
+          },
+          {
+            "Key": "Environment",
+            "Value": "dev",
+          },
+        ],
+      },
+      "Type": "AWS::Logs::LogGroup",
+      "UpdateReplacePolicy": "Delete",
+    },
+    "SrujanaOnlineApiOPTIONSA16909A2": {
+      "Properties": {
+        "ApiKeyRequired": false,
+        "AuthorizationType": "NONE",
+        "HttpMethod": "OPTIONS",
+        "Integration": {
+          "IntegrationResponses": [
+            {
+              "ResponseParameters": {
+                "method.response.header.Access-Control-Allow-Credentials": "'true'",
+                "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token,X-Amz-User-Agent'",
+                "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'",
+                "method.response.header.Access-Control-Allow-Origin": "'*'",
+              },
+              "StatusCode": "204",
+            },
+          ],
+          "RequestTemplates": {
+            "application/json": "{ statusCode: 200 }",
+          },
+          "Type": "MOCK",
+        },
+        "MethodResponses": [
+          {
+            "ResponseParameters": {
+              "method.response.header.Access-Control-Allow-Credentials": true,
+              "method.response.header.Access-Control-Allow-Headers": true,
+              "method.response.header.Access-Control-Allow-Methods": true,
+              "method.response.header.Access-Control-Allow-Origin": true,
+            },
+            "StatusCode": "204",
+          },
+        ],
+        "ResourceId": {
+          "Fn::GetAtt": [
+            "SrujanaOnlineApi871F88B9",
+            "RootResourceId",
+          ],
+        },
+        "RestApiId": {
+          "Ref": "SrujanaOnlineApi871F88B9",
+        },
+      },
+      "Type": "AWS::ApiGateway::Method",
+    },
+    "SrujanaOnlineApihealthD1206C59": {
+      "Properties": {
+        "ParentId": {
+          "Fn::GetAtt": [
+            "SrujanaOnlineApi871F88B9",
+            "RootResourceId",
+          ],
+        },
+        "PathPart": "health",
+        "RestApiId": {
+          "Ref": "SrujanaOnlineApi871F88B9",
+        },
+      },
+      "Type": "AWS::ApiGateway::Resource",
+    },
+    "SrujanaOnlineApihealthGETApiPermissionTestBackendStackSrujanaOnlineApi2DD3260FGEThealthED8BFFBD": {
+      "Properties": {
+        "Action": "lambda:InvokeFunction",
+        "FunctionName": {
+          "Fn::GetAtt": [
+            "SrujanaOnlineApiApiFunction23805B15",
+            "Arn",
+          ],
+        },
+        "Principal": "apigateway.amazonaws.com",
+        "SourceArn": {
+          "Fn::Join": [
+            "",
+            [
+              "arn:",
+              {
+                "Ref": "AWS::Partition",
+              },
+              ":execute-api:",
+              {
+                "Ref": "AWS::Region",
+              },
+              ":",
+              {
+                "Ref": "AWS::AccountId",
+              },
+              ":",
+              {
+                "Ref": "SrujanaOnlineApi871F88B9",
+              },
+              "/",
+              {
+                "Ref": "SrujanaOnlineApiDeploymentStageprodA3286BD2",
+              },
+              "/GET/health",
+            ],
+          ],
+        },
+      },
+      "Type": "AWS::Lambda::Permission",
+    },
+    "SrujanaOnlineApihealthGETApiPermissionTestTestBackendStackSrujanaOnlineApi2DD3260FGEThealth4470DC34": {
+      "Properties": {
+        "Action": "lambda:InvokeFunction",
+        "FunctionName": {
+          "Fn::GetAtt": [
+            "SrujanaOnlineApiApiFunction23805B15",
+            "Arn",
+          ],
+        },
+        "Principal": "apigateway.amazonaws.com",
+        "SourceArn": {
+          "Fn::Join": [
+            "",
+            [
+              "arn:",
+              {
+                "Ref": "AWS::Partition",
+              },
+              ":execute-api:",
+              {
+                "Ref": "AWS::Region",
+              },
+              ":",
+              {
+                "Ref": "AWS::AccountId",
+              },
+              ":",
+              {
+                "Ref": "SrujanaOnlineApi871F88B9",
+              },
+              "/test-invoke-stage/GET/health",
+            ],
+          ],
+        },
+      },
+      "Type": "AWS::Lambda::Permission",
+    },
+    "SrujanaOnlineApihealthGETB622C07D": {
+      "Properties": {
+        "AuthorizationType": "NONE",
+        "HttpMethod": "GET",
+        "Integration": {
+          "IntegrationHttpMethod": "POST",
+          "RequestTemplates": {
+            "application/json": "{ "statusCode": "200" }",
+          },
+          "Type": "AWS_PROXY",
+          "Uri": {
+            "Fn::Join": [
+              "",
+              [
+                "arn:",
+                {
+                  "Ref": "AWS::Partition",
+                },
+                ":apigateway:",
+                {
+                  "Ref": "AWS::Region",
+                },
+                ":lambda:path/2015-03-31/functions/",
+                {
+                  "Fn::GetAtt": [
+                    "SrujanaOnlineApiApiFunction23805B15",
+                    "Arn",
+                  ],
+                },
+                "/invocations",
+              ],
+            ],
+          },
+        },
+        "ResourceId": {
+          "Ref": "SrujanaOnlineApihealthD1206C59",
+        },
+        "RestApiId": {
+          "Ref": "SrujanaOnlineApi871F88B9",
+        },
+      },
+      "Type": "AWS::ApiGateway::Method",
+    },
+    "SrujanaOnlineApihealthOPTIONSE67CFB42": {
+      "Properties": {
+        "ApiKeyRequired": false,
+        "AuthorizationType": "NONE",
+        "HttpMethod": "OPTIONS",
+        "Integration": {
+          "IntegrationResponses": [
+            {
+              "ResponseParameters": {
+                "method.response.header.Access-Control-Allow-Credentials": "'true'",
+                "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token,X-Amz-User-Agent'",
+                "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'",
+                "method.response.header.Access-Control-Allow-Origin": "'*'",
+              },
+              "StatusCode": "204",
+            },
+          ],
+          "RequestTemplates": {
+            "application/json": "{ statusCode: 200 }",
+          },
+          "Type": "MOCK",
+        },
+        "MethodResponses": [
+          {
+            "ResponseParameters": {
+              "method.response.header.Access-Control-Allow-Credentials": true,
+              "method.response.header.Access-Control-Allow-Headers": true,
+              "method.response.header.Access-Control-Allow-Methods": true,
+              "method.response.header.Access-Control-Allow-Origin": true,
+            },
+            "StatusCode": "204",
+          },
+        ],
+        "ResourceId": {
+          "Ref": "SrujanaOnlineApihealthD1206C59",
+        },
+        "RestApiId": {
+          "Ref": "SrujanaOnlineApi871F88B9",
+        },
+      },
+      "Type": "AWS::ApiGateway::Method",
+    },
+    "SrujanaOnlineApiproxy6DB1E1D4": {
+      "Properties": {
+        "ParentId": {
+          "Fn::GetAtt": [
+            "SrujanaOnlineApi871F88B9",
+            "RootResourceId",
+          ],
+        },
+        "PathPart": "{proxy+}",
+        "RestApiId": {
+          "Ref": "SrujanaOnlineApi871F88B9",
+        },
+      },
+      "Type": "AWS::ApiGateway::Resource",
+    },
+    "SrujanaOnlineApiproxyANY04C003A6": {
+      "Properties": {
+        "AuthorizationType": "NONE",
+        "HttpMethod": "ANY",
+        "Integration": {
+          "IntegrationHttpMethod": "POST",
+          "RequestTemplates": {
+            "application/json": "{ "statusCode": "200" }",
+          },
+          "Type": "AWS_PROXY",
+          "Uri": {
+            "Fn::Join": [
+              "",
+              [
+                "arn:",
+                {
+                  "Ref": "AWS::Partition",
+                },
+                ":apigateway:",
+                {
+                  "Ref": "AWS::Region",
+                },
+                ":lambda:path/2015-03-31/functions/",
+                {
+                  "Fn::GetAtt": [
+                    "SrujanaOnlineApiApiFunction23805B15",
+                    "Arn",
+                  ],
+                },
+                "/invocations",
+              ],
+            ],
+          },
+        },
+        "ResourceId": {
+          "Ref": "SrujanaOnlineApiproxy6DB1E1D4",
+        },
+        "RestApiId": {
+          "Ref": "SrujanaOnlineApi871F88B9",
+        },
+      },
+      "Type": "AWS::ApiGateway::Method",
+    },
+    "SrujanaOnlineApiproxyANYApiPermissionTestBackendStackSrujanaOnlineApi2DD3260FANYproxyD8FF8A2D": {
+      "Properties": {
+        "Action": "lambda:InvokeFunction",
+        "FunctionName": {
+          "Fn::GetAtt": [
+            "SrujanaOnlineApiApiFunction23805B15",
+            "Arn",
+          ],
+        },
+        "Principal": "apigateway.amazonaws.com",
+        "SourceArn": {
+          "Fn::Join": [
+            "",
+            [
+              "arn:",
+              {
+                "Ref": "AWS::Partition",
+              },
+              ":execute-api:",
+              {
+                "Ref": "AWS::Region",
+              },
+              ":",
+              {
+                "Ref": "AWS::AccountId",
+              },
+              ":",
+              {
+                "Ref": "SrujanaOnlineApi871F88B9",
+              },
+              "/",
+              {
+                "Ref": "SrujanaOnlineApiDeploymentStageprodA3286BD2",
+              },
+              "/*/*",
+            ],
+          ],
+        },
+      },
+      "Type": "AWS::Lambda::Permission",
+    },
+    "SrujanaOnlineApiproxyANYApiPermissionTestTestBackendStackSrujanaOnlineApi2DD3260FANYproxy6E71D53A": {
+      "Properties": {
+        "Action": "lambda:InvokeFunction",
+        "FunctionName": {
+          "Fn::GetAtt": [
+            "SrujanaOnlineApiApiFunction23805B15",
+            "Arn",
+          ],
+        },
+        "Principal": "apigateway.amazonaws.com",
+        "SourceArn": {
+          "Fn::Join": [
+            "",
+            [
+              "arn:",
+              {
+                "Ref": "AWS::Partition",
+              },
+              ":execute-api:",
+              {
+                "Ref": "AWS::Region",
+              },
+              ":",
+              {
+                "Ref": "AWS::AccountId",
+              },
+              ":",
+              {
+                "Ref": "SrujanaOnlineApi871F88B9",
+              },
+              "/test-invoke-stage/*/*",
+            ],
+          ],
+        },
+      },
+      "Type": "AWS::Lambda::Permission",
+    },
+    "SrujanaOnlineApiproxyOPTIONSDA84CCEB": {
+      "Properties": {
+        "ApiKeyRequired": false,
+        "AuthorizationType": "NONE",
+        "HttpMethod": "OPTIONS",
+        "Integration": {
+          "IntegrationResponses": [
+            {
+              "ResponseParameters": {
+                "method.response.header.Access-Control-Allow-Credentials": "'true'",
+                "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token,X-Amz-User-Agent'",
+                "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'",
+                "method.response.header.Access-Control-Allow-Origin": "'*'",
+              },
+              "StatusCode": "204",
+            },
+          ],
+          "RequestTemplates": {
+            "application/json": "{ statusCode: 200 }",
+          },
+          "Type": "MOCK",
+        },
+        "MethodResponses": [
+          {
+            "ResponseParameters": {
+              "method.response.header.Access-Control-Allow-Credentials": true,
+              "method.response.header.Access-Control-Allow-Headers": true,
+              "method.response.header.Access-Control-Allow-Methods": true,
+              "method.response.header.Access-Control-Allow-Origin": true,
+            },
+            "StatusCode": "204",
+          },
+        ],
+        "ResourceId": {
+          "Ref": "SrujanaOnlineApiproxy6DB1E1D4",
+        },
+        "RestApiId": {
+          "Ref": "SrujanaOnlineApi871F88B9",
+        },
+      },
+      "Type": "AWS::ApiGateway::Method",
+    },
+  },
+  "Rules": {
+    "CheckBootstrapVersion": {
+      "Assertions": [
+        {
+          "Assert": {
+            "Fn::Not": [
+              {
+                "Fn::Contains": [
+                  [
+                    "1",
+                    "2",
+                    "3",
+                    "4",
+                    "5",
+                  ],
+                  {
+                    "Ref": "BootstrapVersion",
+                  },
+                ],
+              },
+            ],
+          },
+          "AssertDescription": "CDK bootstrap stack version 6 required. Please run 'cdk bootstrap' with a recent version of the CDK CLI.",
+        },
+      ],
+    },
+  },
+}
+`;

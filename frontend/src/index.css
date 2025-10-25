@@ -1,0 +1,355 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom styles for the music learning platform */
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  body {
+    @apply bg-gray-50 text-gray-900;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200;
+  }
+
+  .btn-secondary {
+    @apply bg-gray-200 hover:bg-gray-300 text-gray-800 font-medium py-2 px-4 rounded-lg transition-colors duration-200;
+  }
+
+  .card {
+    @apply bg-white rounded-lg shadow-sm border border-gray-200 p-6;
+  }
+
+  .input-field {
+    @apply w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent;
+  }
+}
+
+/* Mobile-first responsive design */
+@media (max-width: 640px) {
+  .container {
+    @apply px-4;
+  }
+
+  /* Improve touch targets on mobile */
+  button,
+  a,
+  input[type='range'],
+  input[type='checkbox'],
+  input[type='radio'] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* Better spacing for mobile forms */
+  .form-field {
+    @apply mb-4;
+  }
+
+  /* Larger text inputs on mobile */
+  input[type='text'],
+  input[type='email'],
+  input[type='password'],
+  textarea {
+    @apply text-base; /* Prevents zoom on iOS */
+    min-height: 44px;
+  }
+
+  /* Better card spacing on mobile */
+  .card {
+    @apply p-4;
+  }
+
+  /* Improved navigation spacing */
+  .nav-mobile {
+    @apply py-3 px-4;
+  }
+}
+
+/* Responsive text utilities */
+@layer utilities {
+  .text-responsive-sm {
+    @apply text-sm sm:text-base;
+  }
+
+  .text-responsive-base {
+    @apply text-base sm:text-lg;
+  }
+
+  .text-responsive-lg {
+    @apply text-lg sm:text-xl;
+  }
+
+  .text-responsive-xl {
+    @apply text-xl sm:text-2xl;
+  }
+
+  .text-responsive-2xl {
+    @apply text-2xl sm:text-3xl;
+  }
+
+  .text-responsive-3xl {
+    @apply text-3xl sm:text-4xl md:text-5xl;
+  }
+
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+/* Audio player custom styles */
+.audio-player {
+  @apply bg-white rounded-lg shadow-sm border border-gray-200;
+}
+
+.audio-controls {
+  @apply flex items-center justify-center space-x-4 p-4;
+}
+
+.audio-progress {
+  @apply w-full h-2 bg-gray-200 rounded-full overflow-hidden;
+}
+
+.audio-progress-bar {
+  @apply h-full bg-blue-600 transition-all duration-100;
+}
+
+/* Custom slider styles for audio player */
+.slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.slider::-webkit-slider-track {
+  background: #e5e7eb;
+  height: 8px;
+  border-radius: 4px;
+}
+
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  background: #2563eb;
+  height: 20px;
+  width: 20px;
+  border-radius: 50%;
+  cursor: pointer;
+  margin-top: -6px;
+  transition: all 0.2s ease;
+}
+
+.slider::-webkit-slider-thumb:hover {
+  background: #1d4ed8;
+  transform: scale(1.1);
+}
+
+.slider::-moz-range-track {
+  background: #e5e7eb;
+  height: 8px;
+  border-radius: 4px;
+  border: none;
+}
+
+.slider::-moz-range-thumb {
+  background: #2563eb;
+  height: 20px;
+  width: 20px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s ease;
+}
+
+.slider::-moz-range-thumb:hover {
+  background: #1d4ed8;
+  transform: scale(1.1);
+}
+
+/* Focus styles for accessibility */
+.slider:focus {
+  outline: none;
+}
+
+.slider:focus::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.3);
+}
+
+.slider:focus::-moz-range-thumb {
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.3);
+}
+
+/* Mobile audio player optimizations */
+@media (max-width: 640px) {
+  /* Larger touch targets for mobile */
+  .audio-player button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* Improved slider touch targets */
+  .slider {
+    min-height: 44px;
+    padding: 16px 0;
+  }
+
+  /* Better spacing for mobile */
+  .audio-player {
+    @apply p-3;
+  }
+
+  /* Hide volume slider on mobile to save space */
+  .volume-slider-mobile {
+    display: none;
+  }
+}
+
+/* Touch-friendly interactions */
+.touch-manipulation {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Enhanced touch interactions */
+.touch-target {
+  min-height: 44px;
+  min-width: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Swipe gesture support */
+.swipeable {
+  touch-action: pan-x;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Better mobile scrolling */
+.mobile-scroll {
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+}
+
+/* Mobile-optimized modals */
+@media (max-width: 640px) {
+  .modal-mobile {
+    @apply fixed inset-0 z-50 flex items-end justify-center;
+  }
+
+  .modal-content-mobile {
+    @apply w-full max-h-[90vh] rounded-t-xl;
+  }
+}
+
+/* Improved focus states for mobile */
+@media (hover: none) and (pointer: coarse) {
+  .focus-mobile:focus {
+    @apply ring-2 ring-blue-500 ring-offset-2;
+  }
+
+  .button-mobile:active {
+    transform: scale(0.98);
+    transition: transform 0.1s ease;
+  }
+}
+
+/* Safe area support for devices with notches */
+@supports (padding: max(0px)) {
+  .safe-area-top {
+    padding-top: max(1rem, env(safe-area-inset-top));
+  }
+
+  .safe-area-bottom {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+
+  .safe-area-left {
+    padding-left: max(1rem, env(safe-area-inset-left));
+  }
+
+  .safe-area-right {
+    padding-right: max(1rem, env(safe-area-inset-right));
+  }
+}
+
+/* Prevent text selection on audio controls */
+.audio-player button,
+.audio-player input[type='range'] {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* Improve button active states for mobile */
+@media (hover: none) and (pointer: coarse) {
+  .audio-player button:active {
+    transform: scale(0.95);
+    transition: transform 0.1s ease;
+  }
+}
+
+/* Ripple animation for touch feedback */
+@keyframes ripple {
+  0% {
+    transform: scale(0);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+/* Pull-to-refresh indicator */
+@keyframes pullToRefresh {
+  0% {
+    transform: translateY(-100%) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-50%) rotate(180deg);
+  }
+  100% {
+    transform: translateY(0%) rotate(360deg);
+  }
+}
+
+.pull-to-refresh {
+  animation: pullToRefresh 1s ease-in-out infinite;
+}
+
+/* Mobile-specific animations */
+@media (max-width: 640px) {
+  /* Smooth transitions for mobile interactions */
+  .mobile-transition {
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Bounce effect for mobile buttons */
+  .mobile-bounce:active {
+    animation: mobileBounce 0.2s ease-in-out;
+  }
+}
+
+@keyframes mobileBounce {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(0.95);
+  }
+  100% {
+    transform: scale(1);
+  }
+}

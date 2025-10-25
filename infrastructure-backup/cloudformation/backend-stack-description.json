@@ -1,0 +1,104 @@
+{
+    "Stacks": [
+        {
+            "StackId": "arn:aws:cloudformation:ap-south-1:240191057233:stack/SrujanaOnlineBackendStackV2/676e2110-b0e7-11f0-ac26-0ac878b087ad",
+            "StackName": "SrujanaOnlineBackendStackV2",
+            "ChangeSetId": "arn:aws:cloudformation:ap-south-1:240191057233:changeSet/cdk-deploy-change-set/557b017b-413e-44a8-b09d-1462ad3f7afb",
+            "Description": "SrujanaOnline Backend Infrastructure - Lambda, API Gateway, S3",
+            "Parameters": [
+                {
+                    "ParameterKey": "BootstrapVersion",
+                    "ParameterValue": "/cdk-bootstrap/hnb659fds/version",
+                    "ResolvedValue": "29"
+                }
+            ],
+            "CreationTime": "2025-10-24T14:40:37.031000+00:00",
+            "LastUpdatedTime": "2025-10-25T06:02:52.493000+00:00",
+            "RollbackConfiguration": {},
+            "StackStatus": "UPDATE_COMPLETE",
+            "DisableRollback": false,
+            "NotificationARNs": [],
+            "Capabilities": [
+                "CAPABILITY_IAM",
+                "CAPABILITY_NAMED_IAM",
+                "CAPABILITY_AUTO_EXPAND"
+            ],
+            "Outputs": [
+                {
+                    "OutputKey": "LyricsBucketName",
+                    "OutputValue": "srujana-lyrics-prod-240191057233-1761372148229",
+                    "Description": "S3 Bucket for lyrics storage",
+                    "ExportName": "SrujanaOnlineBackendStackV2-LyricsBucketName"
+                },
+                {
+                    "OutputKey": "DynamoDBSongsTable",
+                    "OutputValue": "SrujanaOnline-Songs-prod",
+                    "Description": "DynamoDB Songs table name",
+                    "ExportName": "SrujanaOnlineBackendStackV2-DynamoDBSongsTable"
+                },
+                {
+                    "OutputKey": "ExportsOutputRefSrujanaOnlineApi871F88B93C7A698E",
+                    "OutputValue": "uo5xitzt09",
+                    "ExportName": "SrujanaOnlineBackendStackV2:ExportsOutputRefSrujanaOnlineApi871F88B93C7A698E"
+                },
+                {
+                    "OutputKey": "SrujanaOnlineApiEndpoint66D8DDE1",
+                    "OutputValue": "https://uo5xitzt09.execute-api.ap-south-1.amazonaws.com/prod/"
+                },
+                {
+                    "OutputKey": "ApiUrl",
+                    "OutputValue": "https://uo5xitzt09.execute-api.ap-south-1.amazonaws.com/prod/",
+                    "Description": "API Gateway URL",
+                    "ExportName": "SrujanaOnlineBackendStackV2-ApiUrl"
+                },
+                {
+                    "OutputKey": "CostDashboardName",
+                    "OutputValue": "SrujanaOnline-prod-Cost-Monitoring",
+                    "Description": "CloudWatch dashboard for cost monitoring",
+                    "ExportName": "SrujanaOnlineBackendStackV2-CostDashboardName"
+                },
+                {
+                    "OutputKey": "AlertTopicArn",
+                    "OutputValue": "arn:aws:sns:ap-south-1:240191057233:srujana-cost-alerts-prod-1761372148011",
+                    "Description": "SNS topic for cost alerts",
+                    "ExportName": "SrujanaOnlineBackendStackV2-AlertTopicArn"
+                },
+                {
+                    "OutputKey": "DynamoDBUsersTable",
+                    "OutputValue": "SrujanaOnline-Users-prod",
+                    "Description": "DynamoDB Users table name",
+                    "ExportName": "SrujanaOnlineBackendStackV2-DynamoDBUsersTable"
+                },
+                {
+                    "OutputKey": "ExportsOutputRefSrujanaOnlineApiDeploymentStageprodA3286BD26252D255",
+                    "OutputValue": "prod",
+                    "ExportName": "SrujanaOnlineBackendStackV2:ExportsOutputRefSrujanaOnlineApiDeploymentStageprodA3286BD26252D255"
+                },
+                {
+                    "OutputKey": "LambdaFunctionName",
+                    "OutputValue": "srujana-online-api-prod-1761372148236",
+                    "Description": "Lambda function name",
+                    "ExportName": "SrujanaOnlineBackendStackV2-LambdaFunctionName"
+                },
+                {
+                    "OutputKey": "DynamoDBCategoriesTable",
+                    "OutputValue": "SrujanaOnline-Categories-prod",
+                    "Description": "DynamoDB Categories table name",
+                    "ExportName": "SrujanaOnlineBackendStackV2-DynamoDBCategoriesTable"
+                },
+                {
+                    "OutputKey": "BudgetName",
+                    "OutputValue": "SrujanaOnline-prod-Monthly-Budget",
+                    "Description": "AWS Budget for monthly cost tracking",
+                    "ExportName": "SrujanaOnlineBackendStackV2-BudgetName"
+                }
+            ],
+            "RoleARN": "arn:aws:iam::240191057233:role/cdk-hnb659fds-cfn-exec-role-240191057233-ap-south-1",
+            "Tags": [],
+            "EnableTerminationProtection": false,
+            "DriftInformation": {
+                "StackDriftStatus": "NOT_CHECKED"
+            }
+        }
+    ]
+}

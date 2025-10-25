@@ -1,0 +1,242 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`FrontendStack CloudFormation template matches snapshot 1`] = `
+{
+  "Outputs": {
+    "AmplifyAppId": {
+      "Description": "Amplify App ID",
+      "Export": {
+        "Name": "TestFrontendStack-AmplifyAppId",
+      },
+      "Value": {
+        "Fn::GetAtt": [
+          "SrujanaOnlineAppB76BBB0F",
+          "AppId",
+        ],
+      },
+    },
+    "AmplifyAppName": {
+      "Description": "Amplify App Name",
+      "Export": {
+        "Name": "TestFrontendStack-AmplifyAppName",
+      },
+      "Value": {
+        "Fn::GetAtt": [
+          "SrujanaOnlineAppB76BBB0F",
+          "AppName",
+        ],
+      },
+    },
+    "AmplifyBranchUrl": {
+      "Description": "Amplify Branch URL",
+      "Export": {
+        "Name": "TestFrontendStack-AmplifyBranchUrl",
+      },
+      "Value": {
+        "Fn::Join": [
+          "",
+          [
+            "https://",
+            {
+              "Fn::GetAtt": [
+                "SrujanaOnlineAppmain16E48991",
+                "BranchName",
+              ],
+            },
+            ".",
+            {
+              "Fn::GetAtt": [
+                "SrujanaOnlineAppB76BBB0F",
+                "DefaultDomain",
+              ],
+            },
+          ],
+        ],
+      },
+    },
+    "ApiUrl": {
+      "Description": "Backend API URL for frontend configuration",
+      "Export": {
+        "Name": "TestFrontendStack-ApiUrl",
+      },
+      "Value": "https://api.example.com",
+    },
+    "CustomDomainUrl": {
+      "Description": "Custom domain URL (if configured)",
+      "Export": {
+        "Name": "TestFrontendStack-CustomDomainUrl",
+      },
+      "Value": "Not configured",
+    },
+    "WebsiteUrl": {
+      "Description": "Amplify App URL",
+      "Export": {
+        "Name": "TestFrontendStack-WebsiteUrl",
+      },
+      "Value": {
+        "Fn::Join": [
+          "",
+          [
+            "https://",
+            {
+              "Fn::GetAtt": [
+                "SrujanaOnlineAppmain16E48991",
+                "BranchName",
+              ],
+            },
+            ".",
+            {
+              "Fn::GetAtt": [
+                "SrujanaOnlineAppB76BBB0F",
+                "DefaultDomain",
+              ],
+            },
+          ],
+        ],
+      },
+    },
+  },
+  "Parameters": {
+    "BootstrapVersion": {
+      "Default": "/cdk-bootstrap/hnb659fds/version",
+      "Description": "Version of the CDK Bootstrap resources in this environment, automatically retrieved from SSM Parameter Store. [cdk:skip]",
+      "Type": "AWS::SSM::Parameter::Value<String>",
+    },
+  },
+  "Resources": {
+    "SrujanaOnlineAppB76BBB0F": {
+      "Properties": {
+        "BasicAuthConfig": {
+          "EnableBasicAuth": false,
+        },
+        "BuildSpec": "version: "1.0"
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - cd frontend
+        - npm ci
+    build:
+      commands:
+        - npm run build
+  artifacts:
+    baseDirectory: frontend/dist
+    files:
+      - "**/*"
+  cache:
+    paths:
+      - frontend/node_modules/**/*
+",
+        "Description": "Srujana Online Music Learning Platform Frontend",
+        "EnableBranchAutoDeletion": true,
+        "EnvironmentVariables": [
+          {
+            "Name": "VITE_API_BASE_URL",
+            "Value": "https://api.example.com",
+          },
+          {
+            "Name": "VITE_APP_NAME",
+            "Value": "Srujana Online",
+          },
+          {
+            "Name": "VITE_ENVIRONMENT",
+            "Value": "dev",
+          },
+          {
+            "Name": "VITE_APP_VERSION",
+            "Value": "1.0.0",
+          },
+        ],
+        "IAMServiceRole": {
+          "Fn::GetAtt": [
+            "SrujanaOnlineAppRoleEA45BB3A",
+            "Arn",
+          ],
+        },
+        "Name": "srujana-online-dev",
+        "OauthToken": "{{resolve:secretsmanager:github-oauth-token:SecretString:::}}",
+        "Platform": "WEB",
+        "Repository": "https://github.com/your-github-username/srujana-online",
+      },
+      "Type": "AWS::Amplify::App",
+    },
+    "SrujanaOnlineAppRoleEA45BB3A": {
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Statement": [
+            {
+              "Action": "sts:AssumeRole",
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "amplify.amazonaws.com",
+              },
+            },
+          ],
+          "Version": "2012-10-17",
+        },
+      },
+      "Type": "AWS::IAM::Role",
+    },
+    "SrujanaOnlineAppmain16E48991": {
+      "Properties": {
+        "AppId": {
+          "Fn::GetAtt": [
+            "SrujanaOnlineAppB76BBB0F",
+            "AppId",
+          ],
+        },
+        "BranchName": "main",
+        "EnableAutoBuild": true,
+        "EnablePullRequestPreview": true,
+        "EnvironmentVariables": [
+          {
+            "Name": "VITE_API_BASE_URL",
+            "Value": "https://api.example.com",
+          },
+          {
+            "Name": "VITE_APP_NAME",
+            "Value": "Srujana Online",
+          },
+          {
+            "Name": "VITE_ENVIRONMENT",
+            "Value": "production",
+          },
+          {
+            "Name": "VITE_APP_VERSION",
+            "Value": "1.0.0",
+          },
+        ],
+        "Stage": "PRODUCTION",
+      },
+      "Type": "AWS::Amplify::Branch",
+    },
+  },
+  "Rules": {
+    "CheckBootstrapVersion": {
+      "Assertions": [
+        {
+          "Assert": {
+            "Fn::Not": [
+              {
+                "Fn::Contains": [
+                  [
+                    "1",
+                    "2",
+                    "3",
+                    "4",
+                    "5",
+                  ],
+                  {
+                    "Ref": "BootstrapVersion",
+                  },
+                ],
+              },
+            ],
+          },
+          "AssertDescription": "CDK bootstrap stack version 6 required. Please run 'cdk bootstrap' with a recent version of the CDK CLI.",
+        },
+      ],
+    },
+  },
+}
+`;

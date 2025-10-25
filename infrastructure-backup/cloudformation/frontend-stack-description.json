@@ -1,0 +1,66 @@
+{
+    "Stacks": [
+        {
+            "StackId": "arn:aws:cloudformation:ap-south-1:240191057233:stack/SrujanaOnlineFrontendStackV2/97842840-b0e7-11f0-b7d9-06f5e7893b37",
+            "StackName": "SrujanaOnlineFrontendStackV2",
+            "ChangeSetId": "arn:aws:cloudformation:ap-south-1:240191057233:changeSet/cdk-deploy-change-set/7464b70f-0505-4de7-ac74-d94d3486f962",
+            "Description": "SrujanaOnline Frontend Infrastructure - S3, CloudFront",
+            "Parameters": [
+                {
+                    "ParameterKey": "BootstrapVersion",
+                    "ParameterValue": "/cdk-bootstrap/hnb659fds/version",
+                    "ResolvedValue": "29"
+                }
+            ],
+            "CreationTime": "2025-10-24T14:41:57.621000+00:00",
+            "LastUpdatedTime": "2025-10-25T04:13:33.314000+00:00",
+            "RollbackConfiguration": {},
+            "StackStatus": "UPDATE_COMPLETE",
+            "DisableRollback": false,
+            "NotificationARNs": [],
+            "Capabilities": [
+                "CAPABILITY_IAM",
+                "CAPABILITY_NAMED_IAM",
+                "CAPABILITY_AUTO_EXPAND"
+            ],
+            "Outputs": [
+                {
+                    "OutputKey": "CustomDomainUrl",
+                    "OutputValue": "Not configured",
+                    "Description": "Custom domain URL (if configured)",
+                    "ExportName": "SrujanaOnlineFrontendStackV2-CustomDomainUrl"
+                },
+                {
+                    "OutputKey": "ApiUrl",
+                    "OutputValue": "https://uo5xitzt09.execute-api.ap-south-1.amazonaws.com/prod/",
+                    "Description": "Backend API URL for frontend configuration",
+                    "ExportName": "SrujanaOnlineFrontendStackV2-ApiUrl"
+                },
+                {
+                    "OutputKey": "WebsiteUrl",
+                    "OutputValue": "https://dncv8b516y1s6.cloudfront.net",
+                    "Description": "CloudFront Distribution URL",
+                    "ExportName": "SrujanaOnlineFrontendStackV2-WebsiteUrl"
+                },
+                {
+                    "OutputKey": "DistributionId",
+                    "OutputValue": "E3C9GDNQXHV78Z",
+                    "Description": "CloudFront Distribution ID for cache invalidation",
+                    "ExportName": "SrujanaOnlineFrontendStackV2-DistributionId"
+                },
+                {
+                    "OutputKey": "S3BucketName",
+                    "OutputValue": "srujana-frontend-prod-240191057233",
+                    "Description": "S3 Bucket for frontend hosting",
+                    "ExportName": "SrujanaOnlineFrontendStackV2-S3BucketName"
+                }
+            ],
+            "RoleARN": "arn:aws:iam::240191057233:role/cdk-hnb659fds-cfn-exec-role-240191057233-ap-south-1",
+            "Tags": [],
+            "EnableTerminationProtection": false,
+            "DriftInformation": {
+                "StackDriftStatus": "NOT_CHECKED"
+            }
+        }
+    ]
+}

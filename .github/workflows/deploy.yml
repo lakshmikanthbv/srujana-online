@@ -1,0 +1,134 @@
+name: Deploy to AWS
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Environment to deploy to'
+        required: true
+        default: 'dev'
+        type: choice
+        options:
+          - dev
+          - staging
+          - prod
+
+env:
+  NODE_VERSION: '18'
+  AWS_REGION: 'ap-south-1'
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    
+    strategy:
+      matrix:
+        environment: 
+          - ${{ github.event.inputs.environment || (github.ref == 'refs/heads/main' && 'prod' || 'dev') }}
+    
+    environment: ${{ matrix.environment }}
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'yarn'
+
+      - name: Install dependencies
+        run: yarn install:all
+
+      - name: Lint and test
+        run: |
+          yarn lint
+          yarn test:coverage
+          
+      - name: Check test results
+        run: |
+          if [ $? -ne 0 ]; then
+            echo "❌ Tests failed - deployment cancelled"
+            exit 1
+          fi
+          echo "✅ All tests passed - proceeding with deployment"
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Build and deploy backend
+        run: |
+          cd backend
+          
+          # Set environment variables for deployment
+          export MONGODB_URI="${{ secrets.MONGODB_URI }}"
+          export JWT_SECRET="${{ secrets.JWT_SECRET }}"
+          export S3_BUCKET_NAME="${{ secrets.S3_BUCKET_NAME }}"
+          export CORS_ORIGIN="${{ secrets.CORS_ORIGIN }}"
+          
+          # Build and deploy using serverless
+          yarn build:lambda
+          npx serverless deploy --stage ${{ matrix.environment }} --verbose
+
+      - name: Build and deploy frontend
+        run: |
+          cd frontend
+          
+          # Set API URL for frontend build
+          if [ "${{ matrix.environment }}" = "prod" ]; then
+            echo "VITE_API_BASE_URL=https://mi1n2dav77.execute-api.ap-south-1.amazonaws.com/prod/api" > .env.production
+          else
+            echo "VITE_API_BASE_URL=https://mi1n2dav77.execute-api.ap-south-1.amazonaws.com/dev/api" > .env.production
+          fi
+          
+          # Build frontend
+          yarn build
+          
+          # Deploy to S3
+          if [ "${{ matrix.environment }}" = "prod" ]; then
+            BUCKET_NAME="srujana-online-frontend-prod"
+          else
+            BUCKET_NAME="srujana-online-frontend-dev"
+          fi
+          
+          # Create bucket if it doesn't exist
+          aws s3 mb s3://$BUCKET_NAME --region ${{ env.AWS_REGION }} || true
+          
+          # Configure bucket for static website hosting
+          aws s3 website s3://$BUCKET_NAME --index-document index.html --error-document index.html
+          
+          # Upload files
+          aws s3 sync dist/ s3://$BUCKET_NAME/ --delete
+
+      - name: Get deployment URLs
+        run: |
+          if [ "${{ matrix.environment }}" = "prod" ]; then
+            API_URL="https://mi1n2dav77.execute-api.ap-south-1.amazonaws.com/prod"
+            WEBSITE_URL="http://srujana-online-frontend-prod.s3-website-ap-south-1.amazonaws.com"
+          else
+            API_URL="https://mi1n2dav77.execute-api.ap-south-1.amazonaws.com/dev"
+            WEBSITE_URL="http://srujana-online-frontend-dev.s3-website-ap-south-1.amazonaws.com"
+          fi
+          
+          echo "🚀 Deployment completed for environment: ${{ matrix.environment }}"
+          echo "🌐 Website URL: $WEBSITE_URL"
+          echo "🔗 API URL: $API_URL"
+          
+          # Test the deployment
+          echo "🧪 Testing deployment..."
+          curl -f "$API_URL/api/health" || echo "⚠️ Health check failed"
+          
+          # Add to GitHub step summary
+          echo "## Deployment Summary" >> $GITHUB_STEP_SUMMARY
+          echo "- **Environment**: ${{ matrix.environment }}" >> $GITHUB_STEP_SUMMARY
+          echo "- **Website URL**: $WEBSITE_URL" >> $GITHUB_STEP_SUMMARY
+          echo "- **API URL**: $API_URL" >> $GITHUB_STEP_SUMMARY

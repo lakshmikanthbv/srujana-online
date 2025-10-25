@@ -1,0 +1,15 @@
+import { Request, Response } from 'express';
+export declare const getSongs: (req: Request, res: Response, next: import("express").NextFunction) => void;
+export declare const getSongById: (req: Request, res: Response, next: import("express").NextFunction) => void;
+export declare const getSongsByCategory: (req: Request, res: Response, next: import("express").NextFunction) => void;
+export declare const getSearchAnalytics: (req: Request, res: Response, next: import("express").NextFunction) => void;
+export declare const searchSongs: (req: Request, res: Response, next: import("express").NextFunction) => void;
+export declare const createSong: (req: Request, res: Response, next: import("express").NextFunction) => void;
+export declare const updateSong: (req: Request, res: Response, next: import("express").NextFunction) => void;
+export declare const deleteSong: (req: Request, res: Response, next: import("express").NextFunction) => void;
+export declare const getAllSongsAdmin: (req: Request, res: Response, next: import("express").NextFunction) => void;
+export declare const toggleSongStatus: (req: Request, res: Response, next: import("express").NextFunction) => void;
+export declare const createEnhancedSong: (req: Request, res: Response, next: import("express").NextFunction) => void;
+export declare const getAvailableCategories: (req: Request, res: Response, next: import("express").NextFunction) => void;
+export declare const validateYouTubeUrl: (req: Request, res: Response, next: import("express").NextFunction) => void;
+export declare const refreshFileUrl: (req: Request, res: Response, next: import("express").NextFunction) => void;

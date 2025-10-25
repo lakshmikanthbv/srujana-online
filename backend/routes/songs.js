@@ -1,0 +1,25 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const songController_1 = require("../controllers/songController");
+const auth_1 = require("../middleware/auth");
+const enhancedUpload_1 = require("../middleware/enhancedUpload");
+const validation_1 = require("../utils/validation");
+const router = (0, express_1.Router)();
+router.get('/', (0, validation_1.validateQuery)(validation_1.songQuerySchema), songController_1.getSongs);
+router.get('/search', songController_1.searchSongs);
+router.get('/categories', songController_1.getAvailableCategories);
+router.get('/category/:category', songController_1.getSongsByCategory);
+router.get('/:id', songController_1.getSongById);
+router.post('/youtube/validate', auth_1.authenticate, auth_1.requireAdmin, songController_1.validateYouTubeUrl);
+router.post('/', auth_1.authenticate, auth_1.requireAdmin, (0, validation_1.validate)(validation_1.createSongSchema), songController_1.createSong);
+router.put('/:id', auth_1.authenticate, auth_1.requireAdmin, (0, validation_1.validate)(validation_1.updateSongSchema), songController_1.updateSong);
+router.delete('/:id', auth_1.authenticate, auth_1.requireAdmin, songController_1.deleteSong);
+router.get('/admin/all', auth_1.authenticate, auth_1.requireAdmin, (0, validation_1.validateQuery)(validation_1.songQuerySchema), songController_1.getAllSongsAdmin);
+router.post('/admin', auth_1.authenticate, auth_1.requireAdmin, (0, validation_1.validate)(validation_1.createSongSchema), songController_1.createSong);
+router.post('/admin/enhanced', auth_1.authenticate, auth_1.requireAdmin, enhancedUpload_1.uploadEnhancedSong, enhancedUpload_1.handleEnhancedUploadError, validation_1.validateEnhancedSong, songController_1.createEnhancedSong);
+router.put('/admin/:id', auth_1.authenticate, auth_1.requireAdmin, (0, validation_1.validate)(validation_1.updateSongSchema), songController_1.updateSong);
+router.delete('/admin/:id', auth_1.authenticate, auth_1.requireAdmin, songController_1.deleteSong);
+router.patch('/admin/:id/toggle-status', auth_1.authenticate, auth_1.requireAdmin, songController_1.toggleSongStatus);
+exports.default = router;
+//# sourceMappingURL=songs.js.map

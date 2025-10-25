@@ -1,0 +1,448 @@
+{
+    "StackResources": [
+        {
+            "StackName": "SrujanaOnlineBackendStackV2",
+            "StackId": "arn:aws:cloudformation:ap-south-1:240191057233:stack/SrujanaOnlineBackendStackV2/676e2110-b0e7-11f0-ac26-0ac878b087ad",
+            "LogicalResourceId": "CDKMetadata",
+            "PhysicalResourceId": "676e2110-b0e7-11f0-ac26-0ac878b087ad",
+            "ResourceType": "AWS::CDK::Metadata",
+            "Timestamp": "2025-10-24T14:40:47.142000+00:00",
+            "ResourceStatus": "CREATE_COMPLETE",
+            "DriftInformation": {
+                "StackResourceDriftStatus": "NOT_CHECKED"
+            }
+        },
+        {
+            "StackName": "SrujanaOnlineBackendStackV2",
+            "StackId": "arn:aws:cloudformation:ap-south-1:240191057233:stack/SrujanaOnlineBackendStackV2/676e2110-b0e7-11f0-ac26-0ac878b087ad",
+            "LogicalResourceId": "CostAlertTopic839A4E50",
+            "PhysicalResourceId": "arn:aws:sns:ap-south-1:240191057233:srujana-cost-alerts-prod-1761372148011",
+            "ResourceType": "AWS::SNS::Topic",
+            "Timestamp": "2025-10-25T06:02:58.464000+00:00",
+            "ResourceStatus": "UPDATE_COMPLETE",
+            "DriftInformation": {
+                "StackResourceDriftStatus": "NOT_CHECKED"
+            }
+        },
+        {
+            "StackName": "SrujanaOnlineBackendStackV2",
+            "StackId": "arn:aws:cloudformation:ap-south-1:240191057233:stack/SrujanaOnlineBackendStackV2/676e2110-b0e7-11f0-ac26-0ac878b087ad",
+            "LogicalResourceId": "CostMonitoringCostAlertTopicA0BE2388",
+            "PhysicalResourceId": "arn:aws:sns:ap-south-1:240191057233:srujana-cost-alerts-prod",
+            "ResourceType": "AWS::SNS::Topic",
+            "Timestamp": "2025-10-24T14:40:47.401000+00:00",
+            "ResourceStatus": "CREATE_COMPLETE",
+            "DriftInformation": {
+                "StackResourceDriftStatus": "NOT_CHECKED"
+            }
+        },
+        {
+            "StackName": "SrujanaOnlineBackendStackV2",
+            "StackId": "arn:aws:cloudformation:ap-south-1:240191057233:stack/SrujanaOnlineBackendStackV2/676e2110-b0e7-11f0-ac26-0ac878b087ad",
+            "LogicalResourceId": "CostMonitoringCostMonitoringDashboard26154F23",
+            "PhysicalResourceId": "SrujanaOnline-prod-Cost-Monitoring",
+            "ResourceType": "AWS::CloudWatch::Dashboard",
+            "Timestamp": "2025-10-24T14:41:15.055000+00:00",
+            "ResourceStatus": "CREATE_COMPLETE",
+            "DriftInformation": {
+                "StackResourceDriftStatus": "NOT_CHECKED"
+            }
+        },
+        {
+            "StackName": "SrujanaOnlineBackendStackV2",
+            "StackId": "arn:aws:cloudformation:ap-south-1:240191057233:stack/SrujanaOnlineBackendStackV2/676e2110-b0e7-11f0-ac26-0ac878b087ad",
+            "LogicalResourceId": "CostMonitoringDynamoDBThrottlingAlarmAD1124FD",
+            "PhysicalResourceId": "SrujanaOnlineBackendStackV2-CostMonitoringDynamoDBThrottlingAlarmAD1124FD-znVjhoTtVslu",
+            "ResourceType": "AWS::CloudWatch::Alarm",
+            "Timestamp": "2025-10-24T14:41:14.271000+00:00",
+            "ResourceStatus": "CREATE_COMPLETE",
+            "DriftInformation": {
+                "StackResourceDriftStatus": "NOT_CHECKED"
+            }
+        },
+        {
+            "StackName": "SrujanaOnlineBackendStackV2",
+            "StackId": "arn:aws:cloudformation:ap-south-1:240191057233:stack/SrujanaOnlineBackendStackV2/676e2110-b0e7-11f0-ac26-0ac878b087ad",
+            "LogicalResourceId": "CostMonitoringFreeTierReadCapacityAlarmB41E81F7",
+            "PhysicalResourceId": "SrujanaOnlineBackendStackV2-CostMonitoringFreeTierReadCapacityAlarmB41E81F7-yOgPiJAIcdhZ",
+            "ResourceType": "AWS::CloudWatch::Alarm",
+            "Timestamp": "2025-10-24T14:41:13.898000+00:00",
+            "ResourceStatus": "CREATE_COMPLETE",
+            "DriftInformation": {
+                "StackResourceDriftStatus": "NOT_CHECKED"
+            }
+        },
+        {
+            "StackName": "SrujanaOnlineBackendStackV2",
+            "StackId": "arn:aws:cloudformation:ap-south-1:240191057233:stack/SrujanaOnlineBackendStackV2/676e2110-b0e7-11f0-ac26-0ac878b087ad",
+            "LogicalResourceId": "CostMonitoringFreeTierStorageAlarm1B61DCF5",
+            "PhysicalResourceId": "SrujanaOnlineBackendStackV2-CostMonitoringFreeTierStorageAlarm1B61DCF5-pS8rui3hLiKV",
+            "ResourceType": "AWS::CloudWatch::Alarm",
+            "Timestamp": "2025-10-24T14:41:14.276000+00:00",
+            "ResourceStatus": "CREATE_COMPLETE",
+            "DriftInformation": {
+                "StackResourceDriftStatus": "NOT_CHECKED"
+            }
+        },
+        {
+            "StackName": "SrujanaOnlineBackendStackV2",
+            "StackId": "arn:aws:cloudformation:ap-south-1:240191057233:stack/SrujanaOnlineBackendStackV2/676e2110-b0e7-11f0-ac26-0ac878b087ad",
+            "LogicalResourceId": "CostMonitoringFreeTierWriteCapacityAlarm4C527576",
+            "PhysicalResourceId": "SrujanaOnlineBackendStackV2-CostMonitoringFreeTierWriteCapacityAlarm4C527576-RVytlZu42MUj",
+            "ResourceType": "AWS::CloudWatch::Alarm",
+            "Timestamp": "2025-10-24T14:41:13.872000+00:00",
+            "ResourceStatus": "CREATE_COMPLETE",
+            "DriftInformation": {
+                "StackResourceDriftStatus": "NOT_CHECKED"
+            }
+        },
+        {
+            "StackName": "SrujanaOnlineBackendStackV2",
+            "StackId": "arn:aws:cloudformation:ap-south-1:240191057233:stack/SrujanaOnlineBackendStackV2/676e2110-b0e7-11f0-ac26-0ac878b087ad",
+            "LogicalResourceId": "CostMonitoringMonthlyBudget518C4D1A",
+            "PhysicalResourceId": "SrujanaOnline-prod-Monthly-Budget",
+            "ResourceType": "AWS::Budgets::Budget",
+            "Timestamp": "2025-10-24T14:40:49.458000+00:00",
+            "ResourceStatus": "CREATE_COMPLETE",
+            "DriftInformation": {
+                "StackResourceDriftStatus": "NOT_CHECKED"
+            }
+        },
+        {
+            "StackName": "SrujanaOnlineBackendStackV2",
+            "StackId": "arn:aws:cloudformation:ap-south-1:240191057233:stack/SrujanaOnlineBackendStackV2/676e2110-b0e7-11f0-ac26-0ac878b087ad",
+            "LogicalResourceId": "DynamoDBTablesCategoriesTableD15F0F71",
+            "PhysicalResourceId": "SrujanaOnline-Categories-prod",
+            "ResourceType": "AWS::DynamoDB::Table",
+            "Timestamp": "2025-10-24T14:40:59.982000+00:00",
+            "ResourceStatus": "CREATE_COMPLETE",
+            "DriftInformation": {
+                "StackResourceDriftStatus": "NOT_CHECKED"
+            }
+        },
+        {
+            "StackName": "SrujanaOnlineBackendStackV2",
+            "StackId": "arn:aws:cloudformation:ap-south-1:240191057233:stack/SrujanaOnlineBackendStackV2/676e2110-b0e7-11f0-ac26-0ac878b087ad",
+            "LogicalResourceId": "DynamoDBTablesDynamoDBStorageAlarm20F4E1F9",
+            "PhysicalResourceId": "SrujanaOnlineBackendStackV2-DynamoDBTablesDynamoDBStorageAlarm20F4E1F9-i6ZfvlczXzI7",
+            "ResourceType": "AWS::CloudWatch::Alarm",
+            "Timestamp": "2025-10-25T06:03:00.631000+00:00",
+            "ResourceStatus": "UPDATE_COMPLETE",
+            "DriftInformation": {
+                "StackResourceDriftStatus": "NOT_CHECKED"
+            }
+        },
+        {
+            "StackName": "SrujanaOnlineBackendStackV2",
+            "StackId": "arn:aws:cloudformation:ap-south-1:240191057233:stack/SrujanaOnlineBackendStackV2/676e2110-b0e7-11f0-ac26-0ac878b087ad",
+            "LogicalResourceId": "DynamoDBTablesSongsTableB754D56B",
+            "PhysicalResourceId": "SrujanaOnline-Songs-prod",
+            "ResourceType": "AWS::DynamoDB::Table",
+            "Timestamp": "2025-10-24T14:41:10.863000+00:00",
+            "ResourceStatus": "CREATE_COMPLETE",
+            "DriftInformation": {
+                "StackResourceDriftStatus": "NOT_CHECKED"
+            }
+        },
+        {
+            "StackName": "SrujanaOnlineBackendStackV2",
+            "StackId": "arn:aws:cloudformation:ap-south-1:240191057233:stack/SrujanaOnlineBackendStackV2/676e2110-b0e7-11f0-ac26-0ac878b087ad",
+            "LogicalResourceId": "DynamoDBTablesSongsTableReadCapacityAlarm1D9A4785",
+            "PhysicalResourceId": "SrujanaOnlineBackendStackV2-DynamoDBTablesSongsTableReadCapacityAlarm1D9A4785-WRzXTqUZw2Mw",
+            "ResourceType": "AWS::CloudWatch::Alarm",
+            "Timestamp": "2025-10-25T06:03:00.623000+00:00",
+            "ResourceStatus": "UPDATE_COMPLETE",
+            "DriftInformation": {
+                "StackResourceDriftStatus": "NOT_CHECKED"
+            }
+        },
+        {
+            "StackName": "SrujanaOnlineBackendStackV2",
+            "StackId": "arn:aws:cloudformation:ap-south-1:240191057233:stack/SrujanaOnlineBackendStackV2/676e2110-b0e7-11f0-ac26-0ac878b087ad",
+            "LogicalResourceId": "DynamoDBTablesSongsTableWriteCapacityAlarmA05D04D8",
+            "PhysicalResourceId": "SrujanaOnlineBackendStackV2-DynamoDBTablesSongsTableWriteCapacityAlarmA05D04D8-xaO6e7l5swPj",
+            "ResourceType": "AWS::CloudWatch::Alarm",
+            "Timestamp": "2025-10-25T06:03:00.578000+00:00",
+            "ResourceStatus": "UPDATE_COMPLETE",
+            "DriftInformation": {
+                "StackResourceDriftStatus": "NOT_CHECKED"
+            }
+        },
+        {
+            "StackName": "SrujanaOnlineBackendStackV2",
+            "StackId": "arn:aws:cloudformation:ap-south-1:240191057233:stack/SrujanaOnlineBackendStackV2/676e2110-b0e7-11f0-ac26-0ac878b087ad",
+            "LogicalResourceId": "DynamoDBTablesUsersTable413E28CF",
+            "PhysicalResourceId": "SrujanaOnline-Users-prod",
+            "ResourceType": "AWS::DynamoDB::Table",
+            "Timestamp": "2025-10-24T14:41:10.270000+00:00",
+            "ResourceStatus": "CREATE_COMPLETE",
+            "DriftInformation": {
+                "StackResourceDriftStatus": "NOT_CHECKED"
+            }
+        },
+        {
+            "StackName": "SrujanaOnlineBackendStackV2",
+            "StackId": "arn:aws:cloudformation:ap-south-1:240191057233:stack/SrujanaOnlineBackendStackV2/676e2110-b0e7-11f0-ac26-0ac878b087ad",
+            "LogicalResourceId": "LyricsStorageBucket2CE70AFD",
+            "PhysicalResourceId": "srujana-lyrics-prod-240191057233-1761372148229",
+            "ResourceType": "AWS::S3::Bucket",
+            "Timestamp": "2025-10-25T06:03:13.409000+00:00",
+            "ResourceStatus": "UPDATE_COMPLETE",
+            "DriftInformation": {
+                "StackResourceDriftStatus": "NOT_CHECKED"
+            }
+        },
+        {
+            "StackName": "SrujanaOnlineBackendStackV2",
+            "StackId": "arn:aws:cloudformation:ap-south-1:240191057233:stack/SrujanaOnlineBackendStackV2/676e2110-b0e7-11f0-ac26-0ac878b087ad",
+            "LogicalResourceId": "SrujanaOnlineApi4xxResponse7714D54D",
+            "PhysicalResourceId": "uo5xitzt09:DEFAULT_4XX",
+            "ResourceType": "AWS::ApiGateway::GatewayResponse",
+            "Timestamp": "2025-10-24T14:40:50.033000+00:00",
+            "ResourceStatus": "CREATE_COMPLETE",
+            "DriftInformation": {
+                "StackResourceDriftStatus": "NOT_CHECKED"
+            }
+        },
+        {
+            "StackName": "SrujanaOnlineBackendStackV2",
+            "StackId": "arn:aws:cloudformation:ap-south-1:240191057233:stack/SrujanaOnlineBackendStackV2/676e2110-b0e7-11f0-ac26-0ac878b087ad",
+            "LogicalResourceId": "SrujanaOnlineApi5xxResponse908FBEA8",
+            "PhysicalResourceId": "uo5xitzt09:DEFAULT_5XX",
+            "ResourceType": "AWS::ApiGateway::GatewayResponse",
+            "Timestamp": "2025-10-24T14:40:50.016000+00:00",
+            "ResourceStatus": "CREATE_COMPLETE",
+            "DriftInformation": {
+                "StackResourceDriftStatus": "NOT_CHECKED"
+            }
+        },
+        {
+            "StackName": "SrujanaOnlineBackendStackV2",
+            "StackId": "arn:aws:cloudformation:ap-south-1:240191057233:stack/SrujanaOnlineBackendStackV2/676e2110-b0e7-11f0-ac26-0ac878b087ad",
+            "LogicalResourceId": "SrujanaOnlineApi871F88B9",
+            "PhysicalResourceId": "uo5xitzt09",
+            "ResourceType": "AWS::ApiGateway::RestApi",
+            "Timestamp": "2025-10-25T06:02:57.957000+00:00",
+            "ResourceStatus": "UPDATE_COMPLETE",
+            "DriftInformation": {
+                "StackResourceDriftStatus": "NOT_CHECKED"
+            }
+        },
+        {
+            "StackName": "SrujanaOnlineBackendStackV2",
+            "StackId": "arn:aws:cloudformation:ap-south-1:240191057233:stack/SrujanaOnlineBackendStackV2/676e2110-b0e7-11f0-ac26-0ac878b087ad",
+            "LogicalResourceId": "SrujanaOnlineApiANY7C75748C",
+            "PhysicalResourceId": "uo5xitzt09|6ymqmipp8d|ANY",
+            "ResourceType": "AWS::ApiGateway::Method",
+            "Timestamp": "2025-10-24T14:40:51.557000+00:00",
+            "ResourceStatus": "CREATE_COMPLETE",
+            "DriftInformation": {
+                "StackResourceDriftStatus": "NOT_CHECKED"
+            }
+        },
+        {
+            "StackName": "SrujanaOnlineBackendStackV2",
+            "StackId": "arn:aws:cloudformation:ap-south-1:240191057233:stack/SrujanaOnlineBackendStackV2/676e2110-b0e7-11f0-ac26-0ac878b087ad",
+            "LogicalResourceId": "SrujanaOnlineApiApiFunction23805B15",
+            "PhysicalResourceId": "srujana-online-api-prod-1761372148236",
+            "ResourceType": "AWS::Lambda::Function",
+            "Timestamp": "2025-10-25T06:03:48.849000+00:00",
+            "ResourceStatus": "UPDATE_COMPLETE",
+            "DriftInformation": {
+                "StackResourceDriftStatus": "NOT_CHECKED"
+            }
+        },
+        {
+            "StackName": "SrujanaOnlineBackendStackV2",
+            "StackId": "arn:aws:cloudformation:ap-south-1:240191057233:stack/SrujanaOnlineBackendStackV2/676e2110-b0e7-11f0-ac26-0ac878b087ad",
+            "LogicalResourceId": "SrujanaOnlineApiApiFunctionApiGatewayInvoke30B80BB0",
+            "PhysicalResourceId": "SrujanaOnlineBackendStackV2-SrujanaOnlineApiApiFunctionApiGatewayInvoke30B80BB0-B3vFFmBuMSpA",
+            "ResourceType": "AWS::Lambda::Permission",
+            "Timestamp": "2025-10-25T06:03:51.183000+00:00",
+            "ResourceStatus": "UPDATE_COMPLETE",
+            "DriftInformation": {
+                "StackResourceDriftStatus": "NOT_CHECKED"
+            }
+        },
+        {
+            "StackName": "SrujanaOnlineBackendStackV2",
+            "StackId": "arn:aws:cloudformation:ap-south-1:240191057233:stack/SrujanaOnlineBackendStackV2/676e2110-b0e7-11f0-ac26-0ac878b087ad",
+            "LogicalResourceId": "SrujanaOnlineApiApiFunctionLogGroup2104306A",
+            "PhysicalResourceId": "/aws/lambda/srujana-online-api-prod-1761372148236",
+            "ResourceType": "AWS::Logs::LogGroup",
+            "Timestamp": "2025-10-25T06:03:59.628000+00:00",
+            "ResourceStatus": "UPDATE_COMPLETE",
+            "DriftInformation": {
+                "StackResourceDriftStatus": "NOT_CHECKED"
+            }
+        },
+        {
+            "StackName": "SrujanaOnlineBackendStackV2",
+            "StackId": "arn:aws:cloudformation:ap-south-1:240191057233:stack/SrujanaOnlineBackendStackV2/676e2110-b0e7-11f0-ac26-0ac878b087ad",
+            "LogicalResourceId": "SrujanaOnlineApiDeployment0A93E0016ea1e8b08d85c98c95b9d37b6089e490",
+            "PhysicalResourceId": "32zoud",
+            "ResourceType": "AWS::ApiGateway::Deployment",
+            "Timestamp": "2025-10-25T06:03:53.147000+00:00",
+            "ResourceStatus": "CREATE_COMPLETE",
+            "DriftInformation": {
+                "StackResourceDriftStatus": "NOT_CHECKED"
+            }
+        },
+        {
+            "StackName": "SrujanaOnlineBackendStackV2",
+            "StackId": "arn:aws:cloudformation:ap-south-1:240191057233:stack/SrujanaOnlineBackendStackV2/676e2110-b0e7-11f0-ac26-0ac878b087ad",
+            "LogicalResourceId": "SrujanaOnlineApiDeploymentStageprodA3286BD2",
+            "PhysicalResourceId": "prod",
+            "ResourceType": "AWS::ApiGateway::Stage",
+            "Timestamp": "2025-10-25T06:03:55.465000+00:00",
+            "ResourceStatus": "UPDATE_COMPLETE",
+            "DriftInformation": {
+                "StackResourceDriftStatus": "NOT_CHECKED"
+            }
+        },
+        {
+            "StackName": "SrujanaOnlineBackendStackV2",
+            "StackId": "arn:aws:cloudformation:ap-south-1:240191057233:stack/SrujanaOnlineBackendStackV2/676e2110-b0e7-11f0-ac26-0ac878b087ad",
+            "LogicalResourceId": "SrujanaOnlineApiLambdaExecutionRole297521D1",
+            "PhysicalResourceId": "SrujanaOnlineBackendStack-SrujanaOnlineApiLambdaExe-an502izRDMrL",
+            "ResourceType": "AWS::IAM::Role",
+            "Timestamp": "2025-10-25T06:03:34.630000+00:00",
+            "ResourceStatus": "UPDATE_COMPLETE",
+            "DriftInformation": {
+                "StackResourceDriftStatus": "NOT_CHECKED"
+            }
+        },
+        {
+            "StackName": "SrujanaOnlineBackendStackV2",
+            "StackId": "arn:aws:cloudformation:ap-south-1:240191057233:stack/SrujanaOnlineBackendStackV2/676e2110-b0e7-11f0-ac26-0ac878b087ad",
+            "LogicalResourceId": "SrujanaOnlineApiOPTIONSA16909A2",
+            "PhysicalResourceId": "uo5xitzt09|6ymqmipp8d|OPTIONS",
+            "ResourceType": "AWS::ApiGateway::Method",
+            "Timestamp": "2025-10-24T14:40:51.843000+00:00",
+            "ResourceStatus": "CREATE_COMPLETE",
+            "DriftInformation": {
+                "StackResourceDriftStatus": "NOT_CHECKED"
+            }
+        },
+        {
+            "StackName": "SrujanaOnlineBackendStackV2",
+            "StackId": "arn:aws:cloudformation:ap-south-1:240191057233:stack/SrujanaOnlineBackendStackV2/676e2110-b0e7-11f0-ac26-0ac878b087ad",
+            "LogicalResourceId": "SrujanaOnlineApihealthD1206C59",
+            "PhysicalResourceId": "uudzw8",
+            "ResourceType": "AWS::ApiGateway::Resource",
+            "Timestamp": "2025-10-24T14:40:50.428000+00:00",
+            "ResourceStatus": "CREATE_COMPLETE",
+            "DriftInformation": {
+                "StackResourceDriftStatus": "NOT_CHECKED"
+            }
+        },
+        {
+            "StackName": "SrujanaOnlineBackendStackV2",
+            "StackId": "arn:aws:cloudformation:ap-south-1:240191057233:stack/SrujanaOnlineBackendStackV2/676e2110-b0e7-11f0-ac26-0ac878b087ad",
+            "LogicalResourceId": "SrujanaOnlineApihealthGETApiPermissionSrujanaOnlineBackendStackV2SrujanaOnlineApi038BF634GEThealth29A7755F",
+            "PhysicalResourceId": "SrujanaOnlineBackendStackV2-SrujanaOnlineApihealthGETApiPermissionSrujanaOnlineBackendS-sGF8UxwaImAe",
+            "ResourceType": "AWS::Lambda::Permission",
+            "Timestamp": "2025-10-25T06:03:57.803000+00:00",
+            "ResourceStatus": "UPDATE_COMPLETE",
+            "DriftInformation": {
+                "StackResourceDriftStatus": "NOT_CHECKED"
+            }
+        },
+        {
+            "StackName": "SrujanaOnlineBackendStackV2",
+            "StackId": "arn:aws:cloudformation:ap-south-1:240191057233:stack/SrujanaOnlineBackendStackV2/676e2110-b0e7-11f0-ac26-0ac878b087ad",
+            "LogicalResourceId": "SrujanaOnlineApihealthGETApiPermissionTestSrujanaOnlineBackendStackV2SrujanaOnlineApi038BF634GEThealth8CC2C476",
+            "PhysicalResourceId": "SrujanaOnlineBackendStackV2-SrujanaOnlineApihealthGETApiPermissionTestSrujanaOnlineBack-hm9i6CJTpxvZ",
+            "ResourceType": "AWS::Lambda::Permission",
+            "Timestamp": "2025-10-25T06:03:51.463000+00:00",
+            "ResourceStatus": "UPDATE_COMPLETE",
+            "DriftInformation": {
+                "StackResourceDriftStatus": "NOT_CHECKED"
+            }
+        },
+        {
+            "StackName": "SrujanaOnlineBackendStackV2",
+            "StackId": "arn:aws:cloudformation:ap-south-1:240191057233:stack/SrujanaOnlineBackendStackV2/676e2110-b0e7-11f0-ac26-0ac878b087ad",
+            "LogicalResourceId": "SrujanaOnlineApihealthGETB622C07D",
+            "PhysicalResourceId": "uo5xitzt09|uudzw8|GET",
+            "ResourceType": "AWS::ApiGateway::Method",
+            "Timestamp": "2025-10-25T06:03:51.085000+00:00",
+            "ResourceStatus": "UPDATE_COMPLETE",
+            "DriftInformation": {
+                "StackResourceDriftStatus": "NOT_CHECKED"
+            }
+        },
+        {
+            "StackName": "SrujanaOnlineBackendStackV2",
+            "StackId": "arn:aws:cloudformation:ap-south-1:240191057233:stack/SrujanaOnlineBackendStackV2/676e2110-b0e7-11f0-ac26-0ac878b087ad",
+            "LogicalResourceId": "SrujanaOnlineApihealthOPTIONSE67CFB42",
+            "PhysicalResourceId": "uo5xitzt09|uudzw8|OPTIONS",
+            "ResourceType": "AWS::ApiGateway::Method",
+            "Timestamp": "2025-10-24T14:40:53.920000+00:00",
+            "ResourceStatus": "CREATE_COMPLETE",
+            "DriftInformation": {
+                "StackResourceDriftStatus": "NOT_CHECKED"
+            }
+        },
+        {
+            "StackName": "SrujanaOnlineBackendStackV2",
+            "StackId": "arn:aws:cloudformation:ap-south-1:240191057233:stack/SrujanaOnlineBackendStackV2/676e2110-b0e7-11f0-ac26-0ac878b087ad",
+            "LogicalResourceId": "SrujanaOnlineApiproxy6DB1E1D4",
+            "PhysicalResourceId": "3gj4a5",
+            "ResourceType": "AWS::ApiGateway::Resource",
+            "Timestamp": "2025-10-24T14:40:50.282000+00:00",
+            "ResourceStatus": "CREATE_COMPLETE",
+            "DriftInformation": {
+                "StackResourceDriftStatus": "NOT_CHECKED"
+            }
+        },
+        {
+            "StackName": "SrujanaOnlineBackendStackV2",
+            "StackId": "arn:aws:cloudformation:ap-south-1:240191057233:stack/SrujanaOnlineBackendStackV2/676e2110-b0e7-11f0-ac26-0ac878b087ad",
+            "LogicalResourceId": "SrujanaOnlineApiproxyANY04C003A6",
+            "PhysicalResourceId": "uo5xitzt09|3gj4a5|ANY",
+            "ResourceType": "AWS::ApiGateway::Method",
+            "Timestamp": "2025-10-25T06:03:51.085000+00:00",
+            "ResourceStatus": "UPDATE_COMPLETE",
+            "DriftInformation": {
+                "StackResourceDriftStatus": "NOT_CHECKED"
+            }
+        },
+        {
+            "StackName": "SrujanaOnlineBackendStackV2",
+            "StackId": "arn:aws:cloudformation:ap-south-1:240191057233:stack/SrujanaOnlineBackendStackV2/676e2110-b0e7-11f0-ac26-0ac878b087ad",
+            "LogicalResourceId": "SrujanaOnlineApiproxyANYApiPermissionSrujanaOnlineBackendStackV2SrujanaOnlineApi038BF634ANYproxy5164C89A",
+            "PhysicalResourceId": "SrujanaOnlineBackendStackV2-SrujanaOnlineApiproxyANYApiPermissionSrujanaOnlineBackendSt-Tchn9unoHgwQ",
+            "ResourceType": "AWS::Lambda::Permission",
+            "Timestamp": "2025-10-25T06:03:57.655000+00:00",
+            "ResourceStatus": "UPDATE_COMPLETE",
+            "DriftInformation": {
+                "StackResourceDriftStatus": "NOT_CHECKED"
+            }
+        },
+        {
+            "StackName": "SrujanaOnlineBackendStackV2",
+            "StackId": "arn:aws:cloudformation:ap-south-1:240191057233:stack/SrujanaOnlineBackendStackV2/676e2110-b0e7-11f0-ac26-0ac878b087ad",
+            "LogicalResourceId": "SrujanaOnlineApiproxyANYApiPermissionTestSrujanaOnlineBackendStackV2SrujanaOnlineApi038BF634ANYproxy00A0D6DC",
+            "PhysicalResourceId": "SrujanaOnlineBackendStackV2-SrujanaOnlineApiproxyANYApiPermissionTestSrujanaOnlineBacke-XTiOrSP2ivtT",
+            "ResourceType": "AWS::Lambda::Permission",
+            "Timestamp": "2025-10-25T06:03:51.272000+00:00",
+            "ResourceStatus": "UPDATE_COMPLETE",
+            "DriftInformation": {
+                "StackResourceDriftStatus": "NOT_CHECKED"
+            }
+        },
+        {
+            "StackName": "SrujanaOnlineBackendStackV2",
+            "StackId": "arn:aws:cloudformation:ap-south-1:240191057233:stack/SrujanaOnlineBackendStackV2/676e2110-b0e7-11f0-ac26-0ac878b087ad",
+            "LogicalResourceId": "SrujanaOnlineApiproxyOPTIONSDA84CCEB",
+            "PhysicalResourceId": "uo5xitzt09|3gj4a5|OPTIONS",
+            "ResourceType": "AWS::ApiGateway::Method",
+            "Timestamp": "2025-10-24T14:40:53.315000+00:00",
+            "ResourceStatus": "CREATE_COMPLETE",
+            "DriftInformation": {
+                "StackResourceDriftStatus": "NOT_CHECKED"
+            }
+        }
+    ]
+}
